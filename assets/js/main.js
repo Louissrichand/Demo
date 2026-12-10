@@ -25,6 +25,20 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  /* The hero slides up under the header by --header-h. Keep that equal to
+     the header's real height (it grows when a label wraps, e.g. in Thai),
+     or a white strip shows between the ticker and the hero. */
+  function syncHeaderH() {
+    if (header) document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+  }
+  if (header) {
+    syncHeaderH();
+    window.addEventListener("resize", syncHeaderH);
+    window.addEventListener("load", syncHeaderH);
+    document.addEventListener("rp:lang", syncHeaderH);
+    if ("ResizeObserver" in window) new ResizeObserver(syncHeaderH).observe(header);
+  }
+
   /* Mobile menu, mega-menu a11y and the config-driven links live in
      shell.js, so the product pages get identical behaviour. */
 
@@ -45,10 +59,9 @@
     render();
 
     /* This text is written by JS, so it has no data-i18n key for the
-       language switch to swap — re-render it when the language changes. */
-    document.querySelectorAll(".lang__opt").forEach(function (o) {
-      o.addEventListener("click", function () { setTimeout(render, 0); });
-    });
+       language switch to swap. The switch (including the first one on
+       page load, which runs after this) fires rp:lang. */
+    document.addEventListener("rp:lang", render);
   })();
 
   /* Reveal on scroll */
@@ -109,7 +122,7 @@
           var d = document.createElement("button");
           d.type = "button";
           d.className = "spot__dot";
-          d.setAttribute("aria-label", "Slide " + (n + 1) + " of " + count);
+          d.setAttribute("data-slide-n", String(n + 1));
           d.addEventListener("click", function () { show(n); restart(); });
           dotsWrap.appendChild(d);
           dots.push(d);
@@ -140,7 +153,8 @@
       paused = v;
       if (playBtn) {
         playBtn.setAttribute("aria-pressed", v ? "true" : "false");
-        playBtn.setAttribute("aria-label", v ? "Play slideshow" : "Pause slideshow");
+        playBtn.setAttribute("aria-label", v ? tr("spot.play", "Play slideshow") : tr("spot.pause", "Pause slideshow"));
+        playBtn.dataset.i18nEnAria = v ? "Play slideshow" : "Pause slideshow";
         playBtn.classList.toggle("is-paused", v);
       }
       if (v) stop(); else play();
@@ -166,6 +180,16 @@
       if (e.key === "ArrowRight") { show(idx + 1); restart(); }
       if (e.key === "ArrowLeft") { show(idx - 1); restart(); }
     });
+
+    /* Slide dot labels, in the current language. */
+    function labelDots() {
+      dots.forEach(function (d) {
+        var n = d.getAttribute("data-slide-n");
+        d.setAttribute("aria-label", tr("spot.slide", "Slide {n} of {c}").replace("{n}", n).replace("{c}", count));
+      });
+    }
+    labelDots();
+    document.addEventListener("rp:lang", labelDots);
 
     show(0);
     setPaused(paused);
@@ -196,7 +220,6 @@
     if (waitProductInput) waitProductInput.value = pickedProduct || "";
     if (!waitChip) return;
     if (pickedProduct) {
-      waitChip.querySelector(".waitchip__label").textContent = tr("wait.interested", "You're joining for");
       waitChip.querySelector(".waitchip__name").textContent = PRODUCT_LABELS[pickedProduct] || pickedProduct;
       waitChip.hidden = false;
     } else {
@@ -371,8 +394,10 @@
       });
       langOpts.forEach(function (o) { o.classList.toggle("is-active", o.getAttribute("data-lang") === lang); });
       var si = document.getElementById("searchInput");
-      if (si) si.placeholder = (lang === "th" && TH["search.placeholder"]) ? TH["search.placeholder"] : "Search root+…";
       try { localStorage.setItem("rootplus-lang", lang); } catch (e) {}
+      if (window.I18N && window.I18N.applyExtras) window.I18N.applyExtras(lang);
+      /* applyExtras swaps placeholders from its English map; the search box has its own key. */
+      if (si) si.placeholder = (lang === "th" && TH["search.placeholder"]) ? TH["search.placeholder"] : "Search root+…";
     }
   }
 

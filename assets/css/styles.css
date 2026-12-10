@@ -174,6 +174,7 @@ main section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 .header--over .icon-btn:hover { background: rgba(255,255,255,.16); }
 .header--solid {
   background: rgba(255,255,255,.9);
+  -webkit-backdrop-filter: saturate(150%) blur(12px);
   backdrop-filter: saturate(150%) blur(12px);
   box-shadow: 0 1px 0 var(--line);
 }
@@ -226,7 +227,7 @@ main section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 /* ---------- Signup modal ---------- */
 .modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: clamp(.75rem, 4vw, 2rem); }
 .modal[hidden] { display: none; }
-.modal__backdrop { position: absolute; inset: 0; background: rgba(11,11,13,.55); backdrop-filter: blur(4px); animation: fadeIn .2s ease; }
+.modal__backdrop { position: absolute; inset: 0; background: rgba(11,11,13,.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: fadeIn .2s ease; }
 .modal__panel { position: relative; width: 100%; max-width: 560px; max-height: 94vh; overflow-y: auto; background: #fff; color: var(--ink); border-radius: var(--radius-lg); padding: clamp(1.5rem, 4vw, 2.5rem); box-shadow: 0 30px 80px -20px rgba(11,11,13,.5); animation: modalIn .28s var(--ease); }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes modalIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
@@ -1000,3 +1001,47 @@ body.lang-th .display, body.lang-th .h2, body.lang-th .h3, body.lang-th h1, body
 /* Spotlight panels: a light product tint so the dark box doesn't vanish into a dark panel */
 .spotlight__media { background: #edf2ee; box-shadow: none; border: 1px solid var(--line); }
 .spotlight__media:has(img[src*="goodnight"]) { background: #eeebf6; }
+
+/* ============================================================
+   QA round 1 fixes (Dec 2026)
+   ============================================================ */
+
+/* Focus ring: the navy outline vanished on navy backgrounds. */
+.bg-navy :focus-visible, .hero :focus-visible, .mobile-menu :focus-visible,
+.waitlist :focus-visible, .footer :focus-visible, .header--over :focus-visible,
+.belief :focus-visible { outline-color: #f7f2e8; }
+
+/* Header CTA stays on one line, so the header keeps its height (a
+   two-line Thai button left a white strip above the hero on phones). */
+.header__cta .btn { white-space: nowrap; }
+@media (max-width: 420px) {
+  .header__cta .btn--sm { padding-inline: .8rem; font-size: .8rem; }
+}
+
+/* Legal text contrast (WCAG AA 4.5:1). */
+.footer__disclaimer { color: rgba(250,239,231,.68); }
+.pdp-caveat { color: #6f665c; font-size: .82rem; }
+
+/* Founding list: the submit button was navy on a navy card. */
+.waitlist .btn--primary { background: #ffffff; color: var(--brand); box-shadow: 0 10px 28px -10px rgba(0,0,0,.35); }
+.waitlist .btn--primary:hover { background: var(--cream); }
+.waitlist .form__note { color: rgba(250,239,231,.72); }
+.form__note--legal { max-width: 52ch; margin: .6rem auto 0; font-size: .76rem; line-height: 1.55; }
+.form__note--legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Product names on the home cards are links to the product pages. */
+.pcard__name a { color: inherit; text-decoration: none; }
+.pcard__name a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Product shortcuts under "Shop" in the mobile menu. */
+.mobile-menu nav a.mobile-menu__sub { font-size: 1.25rem; padding-left: 1rem; opacity: .85; }
+
+/* Important information (allergens, warnings) on product pages. */
+.pdp-notice { margin-top: 1.5rem; padding: 1rem 1.15rem; border: 1px solid var(--line); border-left: 3px solid var(--brand); border-radius: 10px; background: var(--cream-soft); }
+.pdp-notice__title { font-weight: 700; font-size: .9rem; margin: 0 0 .45rem; color: var(--ink); }
+.pdp-notice__list { margin: 0; padding-left: 1.1rem; font-size: .86rem; line-height: 1.6; color: #4a443e; }
+.pdp-notice__list li + li { margin-top: .2rem; }
+.lang-th .pdp-notice__list { font-size: .9rem; line-height: 1.75; }
+
+/* Reset-password pane intro line. */
+.authhint { font-size: .9rem; color: var(--taupe); margin: 0 0 1rem; }

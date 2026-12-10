@@ -29,7 +29,7 @@
     "spotR.a3": "10 strains <span>Spore-form · acid-resistant</span>",
     "spotR.a3p": "Spore-form Bacillus coagulans rides through stomach acid alongside Lactobacillus, Bifidobacterium and S. boulardii strains."
   };
-  function tk(key) { return (L === "th" && TH[key] != null) ? TH[key] : (EN[key] != null ? EN[key] : ""); } // by i18n key
+  function tk(key, fallback) { return (L === "th" && TH[key] != null) ? TH[key] : (EN[key] != null ? EN[key] : (fallback || "")); } // by i18n key
   function tx(pair) { return pair ? ((L === "th" && pair.th != null) ? pair.th : pair.en) : ""; } // {en,th}
 
   var HOWTO = {
@@ -38,7 +38,7 @@
   };
   var QUALITY = [
     { en: "Clinically-studied strains at full, disclosed doses — no proprietary blends", th: "สายพันธุ์ที่มีงานวิจัยรองรับ ให้เต็มโดส เปิดเผยครบทุกตัว ไม่มีสูตรลับ" },
-    { en: "CFU count guaranteed through end of shelf life", th: "รับประกันปริมาณ CFU จนหมดอายุ" },
+    { en: "CFU per sachet stated at manufacture, as on the label", th: "ระบุปริมาณ CFU ต่อซอง ณ วันผลิต ตามฉลาก" },
     { en: "Third-party tested with a Certificate of Analysis (COA)", th: "ตรวจสอบโดยแล็บอิสระ พร้อมใบ COA" },
     { en: "No preservatives or artificial colours · nitrogen-sealed 3.5g sachet", th: "ไม่ใส่วัตถุกันเสียและสีสังเคราะห์ · ซอง 3.5 กรัม บรรจุไนโตรเจน" }
   ];
@@ -47,7 +47,7 @@
     balance: {
       name: "Balance", image: "assets/img/pack-balance.png", accent: "balance",
       kicker: "cardB.kicker", desc: "cardB.desc",
-      chips: [{ t: "10 strains · 30B CFU" }, { t: "+ Inulin / FOS" }, { k: "flavor.yogurt", en: "Pineapple Yogurt" }],
+      chips: [{ t: "10 strains · 30B CFU", th: "10 สายพันธุ์ · 30 พันล้าน CFU" }, { t: "+ Inulin / FOS", th: "+ อินูลิน / FOS" }, { k: "flavor.yogurt", en: "Pineapple Yogurt" }],
       icons: [{ en: "Gut balance", th: "สมดุลลำไส้" }, { en: "Gut barrier", th: "เกราะลำไส้" }, { en: "Immunity & metabolism", th: "ภูมิ & เผาผลาญ" }],
       who: { en: "For anyone who wants to fix digestion at the source — bloating, irregularity, stomach discomfort, or a gut that just feels 'off'. Balance starts in the stomach and rebuilds microbiome balance from there.", th: "สำหรับคนที่อยากแก้ปัญหาการย่อยที่ต้นเหตุ — ท้องอืด ขับถ่ายไม่ปกติ ไม่สบายท้อง หรือรู้สึกลำไส้ไม่โอเค Balance เริ่มดูแลตั้งแต่กระเพาะ แล้วปรับสมดุลจุลินทรีย์จากตรงนั้น" },
       benefits: [
@@ -67,7 +67,7 @@
     goodnight: {
       name: "Goodnight", image: "assets/img/pack-goodnight.png", accent: "refresh",
       kicker: "cardR.kicker", desc: "cardR.desc",
-      chips: [{ t: "Psychobiotics · 20B CFU" }, { t: "Delight TS™" }, { t: "+ Inulin / FOS" }, { k: "flavor.mixedberry", en: "Berry Yogurt" }],
+      chips: [{ t: "Psychobiotics · 20B CFU", th: "ไซโคไบโอติก · 20 พันล้าน CFU" }, { t: "Delight TS™" }, { t: "+ Inulin / FOS", th: "+ อินูลิน / FOS" }, { k: "flavor.mixedberry", en: "Berry Yogurt" }],
       icons: [{ en: "Gut-brain axis", th: "แกนลำไส้-สมอง" }, { en: "Calm & mood", th: "ผ่อนคลาย & อารมณ์" }, { en: "Deeper sleep", th: "หลับลึกขึ้น" }],
       who: { en: "For busy minds and restless nights — when stress, mood and sleep are all tangled together. Goodnight works along the gut-brain axis to help you unwind and rest more deeply.", th: "สำหรับคนที่หัวไม่หยุดคิดและนอนไม่ค่อยหลับ — เมื่อความเครียด อารมณ์ และการนอนพันกันไปหมด Goodnight ทำงานบนแกนลำไส้-สมอง ช่วยให้ผ่อนคลายและหลับลึกขึ้น" },
       benefits: [
@@ -112,7 +112,7 @@
     return ref ? url + (url.indexOf("?") > -1 ? "&" : "?") + "ref=" + encodeURIComponent(ref) : url;
   }
 
-  function chipText(c) { return c.k ? tk(c.k, c.en) : c.t; }
+  function chipText(c) { return c.k ? tk(c.k, c.en) : tx({ en: c.t, th: c.th }); }
 
   function render() {
     var id = currentId(), p = PRODUCTS[id];
@@ -179,6 +179,7 @@
     });
     try { localStorage.setItem("rootplus-lang", L); } catch (e) {}
     render();
+    if (window.I18N && window.I18N.applyExtras) window.I18N.applyExtras(L);
   }
   document.querySelectorAll(".lang__opt").forEach(function (o) {
     o.addEventListener("click", function () { applyLang(o.getAttribute("data-lang")); });

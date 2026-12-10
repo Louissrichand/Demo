@@ -75,7 +75,7 @@
           {
             "@type": "Question",
             "name": "Is it third-party tested and non-GMO?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every formula is backed by COA / lab verification with guaranteed CFU, and made to clean, non-GMO standards with no preservatives or artificial colours. Allergen note: contains milk and soy products and sulfites. No proprietary blends — you see exactly what's inside and how much." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every formula is backed by COA / lab verification, CFU stated per sachet at manufacture, and made to clean, non-GMO standards with no preservatives or artificial colours. Allergen note: contains milk and soy products and sulfites. No proprietary blends — you see exactly what's inside and how much." }
           },
           {
             "@type": "Question",
@@ -113,11 +113,11 @@
                 <p class="megamenu__label" data-i18n="mega.shop">Shop root+</p>
                 <a class="megamenu__item" href="balance.html">
                   <span class="megamenu__thumb" data-accent="balance"><img src="assets/img/pack-balance.png" alt="" loading="lazy" /></span>
-                  <span class="megamenu__text"><b>Balance</b><small data-i18n="cardB.kicker">Stomach &amp; Gut Synbiotic</small></span>
+                  <span class="megamenu__text"><b>Balance</b><small data-i18n="cardB.kicker">Gut Health Synbiotic</small></span>
                 </a>
                 <a class="megamenu__item" href="goodnight.html">
                   <span class="megamenu__thumb" data-accent="refresh"><img src="assets/img/pack-goodnight.png" alt="" loading="lazy" /></span>
-                  <span class="megamenu__text"><b>Goodnight</b><small data-i18n="cardR.kicker">Gut-Brain Daily Synbiotic</small></span>
+                  <span class="megamenu__text"><b>Goodnight</b><small data-i18n="cardR.kicker">Sleep &amp; Mood Synbiotic</small></span>
                 </a>
               </div>
               <a class="megamenu__all" href="#collection">
@@ -179,6 +179,8 @@
     </div>
     <nav>
       <a href="#collection" data-i18n="nav.shop">Shop</a>
+      <a href="balance.html" class="mobile-menu__sub">Balance</a>
+      <a href="goodnight.html" class="mobile-menu__sub">Goodnight</a>
       <a href="#principle" data-i18n="nav.principle">The Principle</a>
       <a href="#science" data-i18n="nav.science">The Science</a>
       <a href="#why" data-i18n="nav.why">Why root+?</a>
@@ -269,8 +271,15 @@
         if (!v) return;
         var big = window.matchMedia("(min-width: 768px)").matches;
         var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (big && !still) { v.src = v.getAttribute("data-src"); v.load(); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        else { v.hidden = true; }
+        var save = navigator.connection && navigator.connection.saveData;
+        if (!big || still || save) { v.hidden = true; return; }
+        /* 22 MB: fetch it only when the section is about to scroll into view. */
+        function start() { v.src = v.getAttribute("data-src"); v.load(); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        if (!("IntersectionObserver" in window)) { start(); return; }
+        var io = new IntersectionObserver(function (es) {
+          if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); }
+        }, { rootMargin: "300px 0px" });
+        io.observe(v.parentNode);
       })();
     </script>
 
@@ -291,11 +300,11 @@
             </a>
             <div class="pcard__accent"></div>
             <div class="pcard__body">
-              <p class="pcard__kicker" data-i18n="cardB.kicker">Stomach &amp; Gut Synbiotic</p>
-              <h3 class="pcard__name">Balance</h3>
-              <p class="pcard__desc" data-i18n="cardB.desc">The stomach-first synbiotic. Balances the microbiome with an immune &amp; metabolic bonus.</p>
+              <p class="pcard__kicker" data-i18n="cardB.kicker">Gut Health Synbiotic</p>
+              <h3 class="pcard__name"><a href="balance.html">Balance</a></h3>
+              <p class="pcard__desc" data-i18n="cardB.desc">The gut-health synbiotic — 10 strains at 30 billion CFU that restore gut balance, reinforce the gut barrier, and support everyday immunity and metabolism.</p>
               <div class="pcard__chips">
-                <span class="chip">10 strains · 30B CFU</span>
+                <span class="chip" data-i18n="chip.b">10 strains · 30B CFU</span>
                 <span class="chip">TCI604 · TCI803 · TCI-711</span>
                 <span class="chip" data-i18n="flavor.yogurt">Pineapple Yogurt</span>
               </div>
@@ -313,11 +322,11 @@
             </a>
             <div class="pcard__accent"></div>
             <div class="pcard__body">
-              <p class="pcard__kicker" data-i18n="cardR.kicker">Gut-Brain Daily Synbiotic</p>
-              <h3 class="pcard__name">Goodnight</h3>
-              <p class="pcard__desc" data-i18n="cardR.desc">Lighter gut, brighter mood. Psychobiotic strains on the gut-brain axis for everyday freshness.</p>
+              <p class="pcard__kicker" data-i18n="cardR.kicker">Sleep &amp; Mood Synbiotic</p>
+              <h3 class="pcard__name"><a href="goodnight.html">Goodnight</a></h3>
+              <p class="pcard__desc" data-i18n="cardR.desc">Better sleep starts in the gut. Psychobiotics and patented Delight TS™ work along the gut-brain axis for calmer mood and deeper rest — 20 billion CFU.</p>
               <div class="pcard__chips">
-                <span class="chip">Psychobiotics · 20B CFU</span>
+                <span class="chip" data-i18n="chip.g">Psychobiotics · 20B CFU</span>
                 <span class="chip">Delight TS™ + Inulin</span>
                 <span class="chip" data-i18n="flavor.mixedberry">Berry Yogurt</span>
               </div>
@@ -366,7 +375,7 @@
                 </div>
                 <div class="spot__content">
                   <p class="eyebrow" data-i18n="spotR.eyebrow">Ingredient Spotlight · Goodnight</p>
-                  <h2 class="h2" data-i18n="spotR.head">Lighter gut, brighter mood.</h2>
+                  <h2 class="h2" data-i18n="spotR.head">Better sleep starts in the gut.</h2>
                   <p class="lead" style="margin-top:1rem;" data-i18n="spotR.desc">Goodnight works along the gut-brain axis — psychobiotic strains plus calming botanicals for everyday freshness.</p>
                   <div class="actives">
                     <div class="active"><div class="active__dot">1</div><div><h4 data-i18n="spotR.a1">TCI973 <span>Psychobiotics · full dose</span></h4><p data-i18n="spotR.a1p">A gut-mood-sleep strain that lowers the stress index (−27.9%) and supports calming anandamide &amp; serotonin pathways.</p></div></div>
@@ -420,7 +429,7 @@
             <div class="icard__media"><img src="assets/img/why-2.webp" width="1680" height="900" alt="Scientist in a lab reviewing a third-party certificate of analysis" loading="lazy" style="object-position:42% 50%" /></div>
             <div class="icard__body">
               <h3 data-i18n="why.t2">PROVEN</h3>
-              <p data-i18n="why.d2">Clinical doses, COA / lab verification and guaranteed CFU. Full transparency, nothing to hide.</p>
+              <p data-i18n="why.d2">Clinical doses, COA / lab verification and CFU stated per sachet at manufacture. Full transparency, nothing to hide.</p>
             </div>
           </article>
           <article class="icard reveal">
@@ -450,7 +459,7 @@
           <h2 class="h2" style="max-width:18ch;margin-inline:auto;" data-i18n="wait.head">Nourished root, feel alive.</h2>
           <p class="lead" style="color:rgba(247,242,232,.78);max-width:46ch;margin:1rem auto 0;" data-i18n="wait.sub">Be first when root+ launches. Founding members get early access and launch pricing.</p>
           <p class="waitchip" id="waitChip" hidden>
-            <span class="waitchip__label">You're joining for</span>
+            <span class="waitchip__label" data-i18n="wait.interested">You're joining for</span>
             <b class="waitchip__name"></b>
           </p>
           <form class="form" id="waitForm" novalidate>
@@ -461,6 +470,7 @@
           </form>
           <p class="form__ok" id="formOk" role="status"></p>
           <p class="form__note" data-i18n="wait.note">No spam — just a heads-up at launch. Unsubscribe anytime.</p>
+          <p class="form__note form__note--legal" data-i18n="wait.privacy">By joining you agree to our <a href="privacy.html">Privacy Notice</a> and to receive launch emails. We keep your email, language, the product you picked and how you found us.</p>
         </div>
       </div>
     </section>
@@ -487,7 +497,7 @@
           </details>
           <details class="faq__item reveal">
             <summary class="faq__q" data-i18n="faq.q4">Is it third-party tested and non-GMO? <span class="ic"></span></summary>
-            <div class="faq__a" data-i18n="faq.a4">Yes. Every formula is backed by COA / lab verification with guaranteed CFU, and made to clean, non-GMO standards with no preservatives or artificial colours. Allergen note: contains milk and soy products and sulfites. No proprietary blends — you see exactly what's inside and how much.</div>
+            <div class="faq__a" data-i18n="faq.a4">Yes. Every formula is backed by COA / lab verification, CFU stated per sachet at manufacture, and made to clean, non-GMO standards with no preservatives or artificial colours. Allergen note: contains milk and soy products and sulfites. No proprietary blends — you see exactly what's inside and how much.</div>
           </details>
           <details class="faq__item reveal">
             <summary class="faq__q" data-i18n="faq.q5">When can I buy root+? <span class="ic"></span></summary>
@@ -519,8 +529,8 @@
         <div>
           <h4 data-i18n="foot.col1">Collection</h4>
           <ul>
-            <li><a href="#collection">Balance</a></li>
-            <li><a href="#collection">Goodnight</a></li>
+            <li><a href="balance.html">Balance</a></li>
+            <li><a href="goodnight.html">Goodnight</a></li>
             <li><a href="#waitlist" data-i18n="foot.founding">Founding list</a></li>
           </ul>
         </div>
@@ -558,8 +568,8 @@
       <h2 class="modal__title" id="authTitle" data-i18n="auth.title">Welcome to root+</h2>
 
       <div class="authtabs" role="tablist">
-        <button class="authtab is-active" id="tabSignin" type="button" role="tab" data-i18n="auth.tab.signin">Sign in</button>
-        <button class="authtab" id="tabSignup" type="button" role="tab" data-i18n="auth.tab.signup">Create account</button>
+        <button class="authtab is-active" id="tabSignin" type="button" role="tab" aria-selected="true" aria-controls="paneSignin" data-i18n="auth.tab.signin">Sign in</button>
+        <button class="authtab" id="tabSignup" type="button" role="tab" aria-selected="false" aria-controls="paneSignup" data-i18n="auth.tab.signup">Create account</button>
       </div>
 
       <button class="btn btn--google btn--block js-oauth" type="button" data-provider="google">
@@ -627,7 +637,7 @@
             </div>
           </div>
           <div class="field">
-            <label for="su-password" data-i18n="auth.password">Password <span class="opt" data-i18n="auth.pwhint">(at least 6 characters)</span></label>
+            <label for="su-password"><span data-i18n="auth.password">Password</span> <span class="opt" data-i18n="auth.pwhint">(at least 6 characters)</span></label>
             <input id="su-password" type="password" autocomplete="new-password" required minlength="6" />
             <span class="field__err" data-i18n="auth.err.pwshort">Password must be at least 6 characters.</span>
           </div>
@@ -651,7 +661,6 @@
             <div class="checks">
               <label class="check"><input type="checkbox" name="interest" value="gut" /> <span data-i18n="signup.int.gut">Gut health</span></label>
               <label class="check"><input type="checkbox" name="interest" value="sleep" /> <span data-i18n="signup.int.sleep">Sleep &amp; mood</span></label>
-              <label class="check"><input type="checkbox" name="interest" value="skin" /> <span data-i18n="signup.int.skin">Skin &amp; beauty</span></label>
             </div>
           </fieldset>
           <div class="field field--consent">
@@ -664,8 +673,20 @@
         </form>
       </div>
 
-      <p class="modal__ok" id="authMsg" role="status"></p>
-    </div>
+      <!-- Set a new password (opened from the reset-password email link) -->
+      <div class="authpane" id="paneReset" hidden>
+        <form id="resetForm" novalidate>
+          <p class="authhint" data-i18n="auth.reset.intro">Choose a new password for your account.</p>
+          <div class="field">
+            <label for="rs-password"><span data-i18n="auth.reset.new">New password</span> <span class="opt" data-i18n="auth.pwhint">(at least 6 characters)</span></label>
+            <input id="rs-password" type="password" autocomplete="new-password" required minlength="6" />
+            <span class="field__err" data-i18n="auth.err.pwshort">Password must be at least 6 characters.</span>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block" data-i18n="auth.reset.save">Save new password</button>
+        </form>
+      </div>
+
+      <p class="modal__ok" id="authMsg" role="status"></p>    </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>

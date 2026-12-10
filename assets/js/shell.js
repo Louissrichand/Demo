@@ -18,18 +18,26 @@
   var closeBtn = document.getElementById("menuClose");
 
   if (toggle && menu) {
+    /* Closed, the menu is only slid off screen, so it is also made inert:
+       otherwise Tab walks through ten invisible links. */
     var openMenu = function () {
+      menu.inert = false;
       menu.classList.add("open");
       menu.setAttribute("aria-hidden", "false");
       toggle.setAttribute("aria-expanded", "true");
       document.body.style.overflow = "hidden";
+      if (closeBtn) setTimeout(function () { closeBtn.focus(); }, 60);
     };
     var closeMenu = function () {
+      var wasOpen = menu.classList.contains("open");
       menu.classList.remove("open");
       menu.setAttribute("aria-hidden", "true");
+      menu.inert = true;
       toggle.setAttribute("aria-expanded", "false");
       document.body.style.overflow = "";
+      if (wasOpen && menu.contains(document.activeElement)) toggle.focus();
     };
+    menu.inert = !menu.classList.contains("open");
     toggle.addEventListener("click", openMenu);
     if (closeBtn) closeBtn.addEventListener("click", closeMenu);
     menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeMenu); });

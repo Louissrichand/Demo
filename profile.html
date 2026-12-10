@@ -22,6 +22,7 @@
           <span class="lang__div">/</span>
           <button class="lang__opt" type="button" data-lang="th">ไทย</button>
         </div>
+        <button type="button" id="pfSignOut" class="btn btn--ghost btn--sm" hidden data-i18n="acct.signout">Sign out</button>
         <a href="index.html" class="btn btn--ghost btn--sm" data-i18n="pf.back">← Back to site</a>
       </div>
     </div>
@@ -32,7 +33,7 @@
     <div class="pf-guard">
       <h1 class="pf-guard__title" data-i18n="pf.guard.title">Please sign in</h1>
       <p class="pf-guard__sub" data-i18n="pf.guard.sub">You need to be signed in to view your account.</p>
-      <a href="index.html" class="btn btn--primary" data-i18n="pf.guard.cta">Go to sign in</a>
+      <a href="index.html#signin" class="btn btn--primary" data-i18n="pf.guard.cta">Go to sign in</a>
     </div>
   </main>
 
@@ -107,7 +108,6 @@
             <div class="checks">
               <label class="check"><input type="checkbox" name="pf-interest" value="gut" /> <span data-i18n="signup.int.gut">Gut health</span></label>
               <label class="check"><input type="checkbox" name="pf-interest" value="sleep" /> <span data-i18n="signup.int.sleep">Sleep &amp; mood</span></label>
-              <label class="check"><input type="checkbox" name="pf-interest" value="skin" /> <span data-i18n="signup.int.skin">Skin &amp; beauty</span></label>
             </div>
           </fieldset>
           <label class="check"><input type="checkbox" id="pf-marketing" /> <span data-i18n="signup.marketing">Send me news, tips and member offers.</span></label>

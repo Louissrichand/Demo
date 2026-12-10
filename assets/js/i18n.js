@@ -80,11 +80,11 @@ window.I18N = {
 
     /* Spotlight — Goodnight */
     "spotR.eyebrow": "เจาะลึกส่วนผสม · Goodnight",
-    "spotR.head": "ลำไส้เบาสบาย อารมณ์แจ่มใส",
+    "spotR.head": "การนอนที่ดี เริ่มที่ลำไส้",
     "spotR.desc": "Goodnight ทำงานบนแกนลำไส้-สมอง ด้วยไซโคไบโอติกและสารสกัดจากพืชที่ช่วยให้ผ่อนคลาย เพื่อความสดชื่นในทุก ๆ วัน",
     "spotR.a1": "TCI973 <span>ไซโคไบโอติก · เต็มโดส</span>",
     "spotR.a1p": "สายพันธุ์แกนลำไส้-อารมณ์-การนอน ช่วยลดดัชนีความเครียด (−27.9%) และสนับสนุนสาร anandamide และเซโรโทนินที่ช่วยให้สงบ",
-    "spotR.a2": "Delight TS™ <span>เสาวรส + FOS + อินูลิน</span>",
+    "spotR.a2": "Delight TS™ <span>สารสกัดดอกเสาวรส (Passionflower) + FOS + อินูลิน</span>",
     "spotR.a2p": "พรีไบโอติกที่จดสิทธิบัตร (เหรียญทอง งาน Seoul International Invention Fair 2024) ช่วยให้หลับเร็วขึ้นและเพิ่มช่วงหลับฝัน (REM)",
     "spotR.a3": "10 สายพันธุ์ <span>ชนิดสปอร์ · ทนกรด</span>",
     "spotR.a3p": "Bacillus coagulans ชนิดสปอร์ทนกรดในกระเพาะ ทำงานร่วมกับแลคโตบาซิลลัส บิฟิโดแบคทีเรียม และ S. boulardii",
@@ -107,7 +107,7 @@ window.I18N = {
     "why.t1": "หยั่งราก",
     "why.d1": "ยึดจากระบบพื้นฐานของร่างกาย — เราแก้ที่ “ทำไม” ไม่ใช่แค่ “อะไร”",
     "why.t2": "พิสูจน์แล้ว",
-    "why.d2": "โดสระดับคลินิก ตรวจสอบด้วย COA และแล็บ พร้อมรับประกันปริมาณ CFU โปร่งใสทุกขั้นตอน ไม่มีอะไรปิดบัง",
+    "why.d2": "โดสระดับคลินิก ตรวจสอบด้วย COA และแล็บ ระบุปริมาณ CFU ณ วันผลิตชัดเจน โปร่งใสทุกขั้นตอน ไม่มีอะไรปิดบัง",
     "why.t3": "รู้สึกได้",
     "why.d3": "ออกแบบให้รู้สึกดี ดูดี และกระฉับกระเฉง — ประโยชน์ที่สัมผัสได้ในชีวิตประจำวัน",
     "why.t4": "คัดสรร",
@@ -125,6 +125,7 @@ window.I18N = {
     "wait.sub": "เป็นคนแรกที่ได้สัมผัส root+ เมื่อเปิดตัว สมาชิกผู้ก่อตั้งรับสิทธิ์เข้าถึงก่อนใคร พร้อมราคาพิเศษช่วงเปิดตัว",
     "wait.note": "ไม่มีสแปม — แค่แจ้งเตือนตอนเปิดตัว ยกเลิกได้ทุกเมื่อ",
     "wait.interested": "คุณลงชื่อสำหรับ",
+    "wait.privacy": "การลงชื่อถือว่าคุณยอมรับ <a href=\"privacy.html\">ประกาศความเป็นส่วนตัว</a> และยินยอมรับอีเมลแจ้งเปิดตัว เราเก็บอีเมล ภาษา สินค้าที่คุณเลือก และช่องทางที่คุณรู้จักเรา",
     "wait.sending": "กำลังลงชื่อ…",
     "wait.ok": "ลงชื่อเรียบร้อย — ยินดีต้อนรับสู่ root+ 🌱",
     "wait.already": "อีเมลนี้อยู่ในลิสต์แล้ว — เจอกันตอนเปิดตัว 🌱",
@@ -141,7 +142,7 @@ window.I18N = {
     "faq.q3": "มี CFU เท่าไร? <span class=\"ic\"></span>",
     "faq.a3": "ทุกสูตรของ root+ ให้โดสที่มีนัยสำคัญทางคลินิกและเปิดเผยครบถ้วน — Balance ให้ 30 พันล้าน CFU ต่อซอง จาก 10 สายพันธุ์ รวมถึง TCI604, TCI803 และ TCI-711 ส่วน Goodnight ให้ 20 พันล้าน CFU ต่อซอง จาก 10 สายพันธุ์ ด้วยไซโคไบโอติก TCI973 และ Delight TS™ ที่จดสิทธิบัตร",
     "faq.q4": "ผ่านการตรวจจากแล็บอิสระ และปลอด GMO ไหม? <span class=\"ic\"></span>",
-    "faq.a4": "แน่นอน ทุกสูตรมี COA และผ่านการตรวจจากแล็บ พร้อมรับประกันปริมาณ CFU ผลิตตามมาตรฐานสะอาด ปลอด GMO ไม่ใส่วัตถุกันเสียและสีสังเคราะห์ (ข้อมูลสำหรับผู้แพ้อาหาร: มีผลิตภัณฑ์จากนม ถั่วเหลือง และซัลไฟต์) ไม่มีสูตรลับ — คุณเห็นชัดว่ามีอะไรและปริมาณเท่าไหร่",
+    "faq.a4": "แน่นอน ทุกสูตรมี COA และผ่านการตรวจจากแล็บ ระบุปริมาณ CFU ณ วันผลิต ผลิตตามมาตรฐานสะอาด ปลอด GMO ไม่ใส่วัตถุกันเสียและสีสังเคราะห์ (ข้อมูลสำหรับผู้แพ้อาหาร: มีผลิตภัณฑ์จากนม ถั่วเหลือง และซัลไฟต์) ไม่มีสูตรลับ — คุณเห็นชัดว่ามีอะไรและปริมาณเท่าไหร่",
     "faq.q5": "ซื้อ root+ ได้เมื่อไร? <span class=\"ic\"></span>",
     "faq.a5": "Balance และ Goodnight จะวางจำหน่ายวันที่ 20 มีนาคม 2027 ลงชื่อในลิสต์สมาชิกผู้ก่อตั้งด้านบน เพื่อรับสิทธิ์เข้าถึงก่อนใครและราคาพิเศษ (฿890 ต่อกล่อง 15 ซอง · ~฿59/วัน)",
 
@@ -213,6 +214,15 @@ window.I18N = {
     "auth.confirm": "อีกนิดเดียว! เช็คอีเมลเพื่อยืนยันบัญชี แล้วเข้าสู่ระบบได้เลย",
     "auth.reset.sent": "ส่งลิงก์รีเซ็ตรหัสผ่านแล้ว — เช็คอีเมลของคุณ",
     "auth.unavailable": "ระบบเข้าสู่ระบบใช้ไม่ได้ในตัวอย่างนี้ กรุณาเปิดจากเว็บจริง",
+    "auth.err.fields": "กรุณาตรวจช่องที่มีเครื่องหมายแจ้งเตือน",
+    "auth.err.network": "เชื่อมต่อไม่ได้ กรุณาตรวจอินเทอร์เน็ตแล้วลองใหม่",
+    "auth.err.samepw": "กรุณาตั้งรหัสผ่านใหม่ที่ไม่ซ้ำกับรหัสเดิม",
+    "auth.reset.sending": "กำลังส่ง…",
+    "auth.reset.intro": "ตั้งรหัสผ่านใหม่สำหรับบัญชีของคุณ",
+    "auth.reset.new": "รหัสผ่านใหม่",
+    "auth.reset.save": "บันทึกรหัสผ่านใหม่",
+    "auth.reset.saving": "กำลังบันทึก…",
+    "auth.reset.done": "เปลี่ยนรหัสผ่านเรียบร้อย คุณเข้าสู่ระบบแล้ว",
     "acct.hello": "เข้าสู่ระบบในชื่อ",
     "acct.editprofile": "แก้ไขโปรไฟล์",
     "acct.signout": "ออกจากระบบ",
@@ -287,7 +297,18 @@ window.I18N = {
     "pdp.sec.benefits": "ช่วยอะไรคุณบ้าง",
     "pdp.sec.inside": "ในทุกซอง",
     "pdp.sec.insidehead": "เต็มโดส เปิดเผยครบทุกตัว",
-    "pdp.sec.how": "วันละซอง แล้วดื่มน้ำตาม",
+    "pdp.sec.how": "วันละซอง แล้วดื่มน้ำตาม 1–2 แก้ว",
+    "notice.title": "ข้อมูลสำคัญ",
+    "chip.b": "10 สายพันธุ์ · 30 พันล้าน CFU",
+    "chip.g": "ไซโคไบโอติก · 20 พันล้าน CFU",
+    "chip.inulin": "+ อินูลิน / FOS",
+    "spot.play": "เล่นสไลด์",
+    "spot.pause": "หยุดสไลด์",
+    "spot.slide": "สไลด์ {n} จาก {c}",
+    "notice.allergen": "<b>ข้อมูลสำหรับผู้แพ้อาหาร:</b> มีผลิตภัณฑ์จากนม ถั่วเหลือง และซัลไฟต์ (ไม่ใช่ผลิตภัณฑ์วีแกน)",
+    "notice.who": "ไม่เหมาะสำหรับเด็กและหญิงตั้งครรภ์",
+    "notice.diet": "ควรกินอาหารหลากหลาย ครบ 5 หมู่ ในสัดส่วนที่เหมาะสมเป็นประจำ · ผลิตภัณฑ์นี้ไม่ได้มุ่งหวังเพื่อป้องกันหรือรักษาโรค",
+    "notice.net": "น้ำหนักสุทธิ 52.5 กรัม (3.5 กรัม × 15 ซอง)",
     "pdp.sec.quality": "ทำมาอย่างดี",
     "pdp.sec.caveat": "*ตัวเลขอ้างอิงจากงานวิจัยระดับสายพันธุ์และการศึกษาเบื้องต้น ผลลัพธ์แต่ละบุคคลอาจแตกต่างกัน ยังไม่ได้รับการประเมินจาก อย. ไทย",
 
@@ -321,7 +342,7 @@ window.I18N = {
     "trust.t1": "ส่งฟรีเมื่อซื้อครบ ฿599",
     "trust.d1": "ส่งทั่วประเทศ ภายใน 1–3 วันทำการ",
     "trust.t2": "มีใบ COA ทุกล็อตการผลิต",
-    "trust.d2": "รับประกันปริมาณ CFU จนถึงวันหมดอายุ",
+    "trust.d2": "ระบุปริมาณ CFU ต่อซอง ณ วันผลิต ตามฉลาก",
     "trust.t3": "สิทธิพิเศษสมาชิก SRICHAND",
     "trust.d3": "สะสมและใช้แต้มร่วมกับทุกแบรนด์ในเครือศรีจันทร์",
     "perk.member": "สะสมแต้มสมาชิก SRICHAND",
@@ -352,8 +373,83 @@ window.I18N = {
 
     /* Quality list — shared by both shop product pages */
     "sq.1": "สายพันธุ์ที่มีงานวิจัยรองรับ ให้เต็มโดส เปิดเผยครบทุกตัว ไม่มีสูตรลับ",
-    "sq.2": "รับประกันปริมาณ CFU จนหมดอายุ",
+    "sq.2": "ระบุปริมาณ CFU ต่อซอง ณ วันผลิต ตามฉลาก",
     "sq.3": "ตรวจสอบโดยแล็บอิสระ พร้อมใบ COA",
     "sq.4": "ไม่ใส่วัตถุกันเสียและสีสังเคราะห์ · ซอง 3.5 กรัม บรรจุไนโตรเจน"
   }
+};
+
+/* ------------------------------------------------------------
+   Attributes and page titles. data-i18n swaps element content only,
+   so screen-reader labels, placeholders and the browser-tab title
+   stayed English in Thai mode. These maps are keyed by the English
+   text already in the HTML, so no markup changes are needed.
+   Every page's language switch calls I18N.applyExtras(lang), which
+   also fires a "rp:lang" event for text that scripts write
+   (countdown, the waitlist product chip, carousel labels).
+   ------------------------------------------------------------ */
+window.I18N.attrTh = {
+  "root+ home": "หน้าแรก root+",
+  "Primary": "เมนูหลัก",
+  "Language": "ภาษา",
+  "Account menu": "เมนูบัญชี",
+  "Open menu": "เปิดเมนู",
+  "Close menu": "ปิดเมนู",
+  "Search": "ค้นหา",
+  "Search the site": "ค้นหาในเว็บไซต์",
+  "Close search": "ปิดการค้นหา",
+  "Breadcrumb": "เส้นทางหน้า",
+  "Close": "ปิด",
+  "Balance — view details": "Balance — ดูรายละเอียด",
+  "Goodnight — view details": "Goodnight — ดูรายละเอียด",
+  "Previous product": "สินค้าก่อนหน้า",
+  "Next product": "สินค้าถัดไป",
+  "Choose product": "เลือกสินค้า",
+  "Pause slideshow": "หยุดสไลด์",
+  "Play slideshow": "เล่นสไลด์",
+  "Email address": "อีเมล",
+  "you@email.com": "อีเมลของคุณ",
+  "Open cart": "เปิดตะกร้า",
+  "Close cart": "ปิดตะกร้า",
+  "Cart": "ตะกร้า",
+  "Decrease quantity": "ลดจำนวน",
+  "Increase quantity": "เพิ่มจำนวน",
+  "Add to wishlist": "เพิ่มในรายการโปรด",
+  "Product shot": "ภาพสินค้า",
+  "The collection": "คอลเลกชัน",
+  "Your referral link": "ลิงก์ชวนเพื่อนของคุณ",
+  "Share": "แชร์",
+  "Email": "อีเมล",
+  "Crop photo": "ครอปรูปภาพ"
+};
+window.I18N.titles = {
+  "root+ | Root-Cause Wellness — Nourished Root, Feel Alive": "root+ | ดูแลสุขภาพจากรากฐาน — ซินไบโอติกเพื่อลำไส้และการนอน",
+  "Balance — Stomach & Gut Synbiotic | root+": "Balance — ซินไบโอติกเพื่อกระเพาะและลำไส้ | root+",
+  "Goodnight — Gut-Brain Daily Synbiotic | root+": "Goodnight — ซินไบโอติกเพื่อการนอนและอารมณ์ | root+",
+  "Shop the BIOMEs Collection | root+": "ช้อปคอลเลกชัน BIOMEs | root+",
+  "Buy Balance — Gut Health Synbiotic | root+": "ซื้อ Balance — ซินไบโอติกเพื่อสุขภาพลำไส้ | root+",
+  "Buy Goodnight — Sleep & Mood Synbiotic | root+": "ซื้อ Goodnight — ซินไบโอติกเพื่อการนอนและอารมณ์ | root+",
+  "My Account | root+": "บัญชีของฉัน | root+",
+  "Page not found | root+": "ไม่พบหน้านี้ | root+"
+};
+/* privacy.html is written in Thai first; its English tab title. */
+window.I18N.titlesEn = {
+  "ประกาศเกี่ยวกับความเป็นส่วนตัว | root+": "Privacy Notice | root+"
+};
+window.I18N.applyExtras = function (lang) {
+  var th = lang === "th", A = window.I18N.attrTh;
+  ["aria-label", "placeholder"].forEach(function (attr) {
+    var store = "i18nEn" + (attr === "placeholder" ? "Ph" : "Aria");
+    document.querySelectorAll("[" + attr + "]").forEach(function (el) {
+      if (el.dataset[store] == null) el.dataset[store] = el.getAttribute(attr);
+      var en = el.dataset[store];
+      el.setAttribute(attr, th && A[en] != null ? A[en] : en);
+    });
+  });
+  var root = document.documentElement;
+  if (root.dataset.titleOrig == null) root.dataset.titleOrig = document.title;
+  var orig = root.dataset.titleOrig;
+  if (window.I18N.titles[orig] != null) document.title = th ? window.I18N.titles[orig] : orig;
+  else if (window.I18N.titlesEn[orig] != null) document.title = th ? orig : window.I18N.titlesEn[orig];
+  try { document.dispatchEvent(new CustomEvent("rp:lang", { detail: lang })); } catch (e) {}
 };

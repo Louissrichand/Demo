@@ -334,6 +334,7 @@
     try { localStorage.setItem("rootplus-lang", L); } catch (e) {}
     renderCart();
     renderCountdown();
+    if (window.I18N && window.I18N.applyExtras) window.I18N.applyExtras(L);
   }
 
   document.querySelectorAll(".lang__opt").forEach(function (o) {

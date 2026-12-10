@@ -38,6 +38,7 @@
       o.classList.toggle("is-active", o.getAttribute("data-lang") === L);
     });
     try { localStorage.setItem("rootplus-lang", L); } catch (e) {}
+    if (window.I18N && window.I18N.applyExtras) window.I18N.applyExtras(L);
   }
   document.querySelectorAll(".lang__opt").forEach(function (o) {
     o.addEventListener("click", function () { applyLang(o.getAttribute("data-lang")); });
@@ -60,12 +61,36 @@
   function renderAvatar(name) {
     var el = $("pfAvatar"); if (!el) return;
     var src = previewSrc || avatarUrl;
-    if (src) { el.innerHTML = '<img src="' + src + '" alt="" referrerpolicy="no-referrer" />'; }
-    else { el.textContent = initials(name, user && user.email); }
+    /* Built as a node, never as an HTML string: avatar_url is user-editable. */
+    el.textContent = "";
+    if (src && /^(https:\/\/|data:image\/)/i.test(src)) {
+      var img = document.createElement("img");
+      img.src = src; img.alt = ""; img.referrerPolicy = "no-referrer";
+      el.appendChild(img);
+    } else { el.textContent = initials(name, user && user.email); }
   }
 
-  function showGuard() { $("authGuard").hidden = false; $("profileCard").hidden = true; }
-  function showCard() { $("authGuard").hidden = true; $("profileCard").hidden = false; }
+  /* Same wording rules as the sign-in modal: translated messages for
+     people, raw Supabase text only in the console. */
+  function niceErr(error) {
+    var m = (error && error.message) || String(error || "");
+    if (/Failed to fetch|NetworkError|Load failed|network/i.test(m)) return t("auth.err.network", "Couldn't connect. Check your internet connection and try again.");
+    if (/should be different/i.test(m)) return t("auth.err.samepw", "Please choose a password different from your current one.");
+    if (/Password should be at least/i.test(m)) return t("auth.err.pwshort", "Password must be at least 6 characters.");
+    if (/rate limit|too many/i.test(m)) return t("auth.err.rate", "Too many attempts — please wait a moment and try again.");
+    if (m && window.console) console.warn("[root+ profile]", m);
+    return t("auth.err.generic", "Something went wrong. Please try again.");
+  }
+
+  function showGuard() { $("authGuard").hidden = false; $("profileCard").hidden = true; var so = $("pfSignOut"); if (so) so.hidden = true; }
+  function showCard() { $("authGuard").hidden = true; $("profileCard").hidden = false; var so = $("pfSignOut"); if (so) so.hidden = false; }
+
+  /* ---------- sign out (this page doesn't load auth.js) ---------- */
+  var signOutBtn = $("pfSignOut");
+  if (signOutBtn) signOutBtn.addEventListener("click", function () {
+    if (!sb) return;
+    sb.auth.signOut().then(function () { location.href = "index.html"; });
+  });
 
   /* ---------- load ---------- */
   function boot() {
@@ -167,7 +192,7 @@
     if (v.length < 6) { pwMsg(t("auth.err.pwshort", "Password must be at least 6 characters."), "err"); return; }
     pwMsg(t("acct.pw.saving", "Updating…"));
     sb.auth.updateUser({ password: v }).then(function (res) {
-      if (res.error) { pwMsg(res.error.message, "err"); return; }
+      if (res.error) { pwMsg(niceErr(res.error), "err"); return; }
       $("pf-newpw").value = "";
       pwMsg(t("acct.pw.ok", "Password updated ✓"), "ok");
     });
@@ -203,7 +228,7 @@
   function friendlyErr(m) {
     if (/Bucket not found/i.test(m)) return t("pf.photo.nobucket", "Photo uploads aren't switched on yet — please try again later.");
     if (/maximum|too large|Payload too large|exceeded/i.test(m)) return t("pf.photo.big", "Image is too large (max 1 MB).");
-    return m;
+    return niceErr({ message: m });
   }
   function uploadAvatar(blob) {
     if (!sb || !user) return;
@@ -211,7 +236,13 @@
     var path = user.id + "/avatar_" + Date.now() + ".jpg";
     /* unique filename each time -> plain insert (upsert needs a SELECT policy we don't grant, which trips RLS) */
     sb.storage.from("avatars").upload(path, blob, { contentType: "image/jpeg" }).then(function (up) {
-      if (up.error) { setMsg(friendlyErr(up.error.message), "err"); return; }
+      if (up.error) {
+        /* Drop the cropped preview so the photo shown is the one actually saved. */
+        previewSrc = null;
+        renderAvatar($("pf-first").value + " " + $("pf-last").value);
+        setMsg(friendlyErr(up.error.message), "err");
+        return;
+      }
       var pub = sb.storage.from("avatars").getPublicUrl(path);
       avatarUrl = (pub.data && pub.data.publicUrl) || "";
       previewSrc = null;
@@ -303,7 +334,7 @@
     };
     setMsg(t("pf.saving", "Saving…"));
     sb.from("profiles").upsert(row, { onConflict: "id" }).then(function (res) {
-      if (res.error) { setMsg(res.error.message, "err"); return; }
+      if (res.error) { setMsg(niceErr(res.error), "err"); return; }
       // sync name + avatar into auth metadata so the header chip updates
       sb.auth.updateUser({ data: { full_name: fullName, first_name: first, last_name: last, avatar_url: avatarUrl || null } })
         .then(function () { setMsg(t("pf.saved", "Saved! ✓"), "ok"); });

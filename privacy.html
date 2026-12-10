@@ -656,6 +656,7 @@
         document.body.classList.toggle("lang-th", l === "th");
         document.querySelectorAll("[data-lang-block]").forEach(function (b) { b.hidden = b.getAttribute("data-lang-block") !== l; });
         opts.forEach(function (o) { o.classList.toggle("is-active", o.getAttribute("data-lang") === l); });
+        document.title = l === "th" ? "ประกาศเกี่ยวกับความเป็นส่วนตัว | root+" : "Privacy Notice | root+";
         try { localStorage.setItem("rootplus-lang", l); } catch (e) {}
       }
       opts.forEach(function (o) { o.addEventListener("click", function () { set(o.getAttribute("data-lang")); }); });

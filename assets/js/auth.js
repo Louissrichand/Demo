@@ -51,7 +51,7 @@
   function openModal(tab) {
     lastFocus = document.activeElement;
     var mm = $("mobileMenu");
-    if (mm) { mm.classList.remove("open"); mm.setAttribute("aria-hidden", "true"); }
+    if (mm) { mm.classList.remove("open"); mm.setAttribute("aria-hidden", "true"); mm.inert = true; }
     document.body.style.overflow = "hidden";
     modal.hidden = false;
     switchTab(tab || "signin");
@@ -63,16 +63,24 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   function switchTab(tab) {
-    var isSignup = tab === "signup";
-    var pS = $("paneSignin"), pU = $("paneSignup");
+    var isSignup = tab === "signup", isReset = tab === "reset";
+    var pS = $("paneSignin"), pU = $("paneSignup"), pR = $("paneReset");
     var tS = $("tabSignin"), tU = $("tabSignup");
-    if (pS) pS.hidden = isSignup;
+    if (pS) pS.hidden = isSignup || isReset;
     if (pU) pU.hidden = !isSignup;
-    if (tS) tS.classList.toggle("is-active", !isSignup);
-    if (tU) tU.classList.toggle("is-active", isSignup);
+    if (pR) pR.hidden = !isReset;
+    /* The reset pane stands alone: no tabs, no social buttons. */
+    var tabs = modal.querySelector(".authtabs");
+    if (tabs) tabs.hidden = isReset;
+    modal.querySelectorAll(".js-oauth, .authdiv, .oauth-note").forEach(function (el) {
+      if (isReset) { if (el.dataset.wasHidden == null) el.dataset.wasHidden = el.hidden ? "1" : ""; el.hidden = true; }
+      else if (el.dataset.wasHidden != null) { el.hidden = el.dataset.wasHidden === "1"; delete el.dataset.wasHidden; }
+    });
+    if (tS) { tS.classList.toggle("is-active", !isSignup); tS.setAttribute("aria-selected", String(!isSignup && !isReset)); }
+    if (tU) { tU.classList.toggle("is-active", isSignup); tU.setAttribute("aria-selected", String(isSignup)); }
     setMsg("");
     setTimeout(function () {
-      var f = isSignup ? $("su-name") : $("si-email");
+      var f = isReset ? $("rs-password") : isSignup ? $("su-name") : $("si-email");
       if (f) f.focus();
     }, 40);
   }
@@ -114,12 +122,34 @@
   });
 
   /* ---------- field validation helpers ---------- */
+  /* Flag a field for sighted users (.invalid shows the message) and for
+     screen readers (aria-invalid + aria-describedby on the message). */
   function mark(id, bad) {
     var el = $(id); if (!el) return bad;
     var field = el.closest(".field");
     if (field) field.classList.toggle("invalid", bad);
+    var err = field && field.querySelector(".field__err");
+    if (err && !err.id) err.id = id + "-err";
+    if (bad) {
+      el.setAttribute("aria-invalid", "true");
+      if (err) el.setAttribute("aria-describedby", err.id);
+    } else {
+      el.removeAttribute("aria-invalid");
+      el.removeAttribute("aria-describedby");
+    }
     return bad;
   }
+  /* Clear a field's error as soon as the person edits it. */
+  modal.addEventListener("input", function (e) {
+    var el = e.target;
+    if (el && el.id && el.getAttribute("aria-invalid") === "true") mark(el.id, false);
+  });
+  modal.addEventListener("change", function (e) {
+    var el = e.target;
+    if (el && el.id && el.getAttribute("aria-invalid") === "true") mark(el.id, false);
+  });
+  /* One line in the live region, so screen readers hear that something needs fixing. */
+  function badSummary() { setMsg(t("auth.err.fields", "Please check the highlighted fields."), "err"); }
   function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((v || "").trim()); }
 
   /* ---------- guard: Supabase not available ---------- */
@@ -137,12 +167,28 @@
     if (/Email not confirmed/i.test(m)) return t("auth.err.unconfirmed", "Please confirm your email first — check your inbox.");
     if (/Password should be at least/i.test(m)) return t("auth.err.pwshort", "Password must be at least 6 characters.");
     if (/rate limit|too many/i.test(m)) return t("auth.err.rate", "Too many attempts — please wait a moment and try again.");
-    return m || t("auth.err.generic", "Something went wrong. Please try again.");
+    if (/Failed to fetch|NetworkError|Load failed|network/i.test(m)) return t("auth.err.network", "Couldn't connect. Check your internet connection and try again.");
+    if (/should be different/i.test(m)) return t("auth.err.samepw", "Please choose a password different from your current one.");
+    /* Anything else: a friendly, translated message for the person, the
+       raw Supabase text in the console for us. */
+    if (m && window.console) console.warn("[root+ auth]", m);
+    return t("auth.err.generic", "Something went wrong. Please try again.");
   }
 
-  /* ---------- pending profile (extra fields collected at signup) ---------- */
+  /* ---------- pending profile (extra fields collected at signup) ----------
+     They wait here until the account's first session. Each record carries
+     the sign-up email and a timestamp, so it is only ever written to the
+     account it was typed for, and is dropped after 7 days, or at once if
+     the sign-up fails. */
+  var PENDING_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
   function savePending(obj) { try { localStorage.setItem(PENDING_KEY, JSON.stringify(obj)); } catch (e) {} }
-  function readPending() { try { return JSON.parse(localStorage.getItem(PENDING_KEY) || "null"); } catch (e) { return null; } }
+  function readPending() {
+    try {
+      var p = JSON.parse(localStorage.getItem(PENDING_KEY) || "null");
+      if (p && (!p.savedAt || Date.now() - p.savedAt > PENDING_MAX_AGE)) { clearPending(); return null; }
+      return p;
+    } catch (e) { return null; }
+  }
   function clearPending() { try { localStorage.removeItem(PENDING_KEY); } catch (e) {} }
 
   function syncProfile(session) {
@@ -153,6 +199,7 @@
     if (meta.full_name || meta.name) row.full_name = meta.full_name || meta.name;
     if (meta.avatar_url || meta.picture) row.avatar_url = meta.avatar_url || meta.picture;
     var pend = readPending();
+    if (pend && (pend.email || "") !== (u.email || "").toLowerCase()) pend = null;
     if (pend) {
       if (pend.firstName) row.first_name = pend.firstName;
       if (pend.lastName) row.last_name = pend.lastName;
@@ -166,7 +213,7 @@
       if (pend.referredBy) row.referred_by = pend.referredBy;
     }
     sb.from("profiles").upsert(row, { onConflict: "id" }).then(function (res) {
-      if (!res.error) clearPending();
+      if (!res.error && pend) clearPending();
     });
   }
 
@@ -212,7 +259,7 @@
       var bad = false;
       bad = mark("si-email", !validEmail(email.value)) || bad;
       bad = mark("si-password", (pw.value || "").length < 1) || bad;
-      if (bad) return;
+      if (bad) { badSummary(); return; }
       setMsg(t("auth.signingin", "Signing in…"));
       sb.auth.signInWithPassword({ email: email.value.trim(), password: pw.value })
         .then(function (res) {
@@ -230,8 +277,32 @@
       if (!requireSb()) return;
       var email = $("si-email");
       if (!validEmail(email.value)) { mark("si-email", true); setMsg(t("auth.err.emailfirst", "Enter your email above first."), "err"); return; }
+      setMsg(t("auth.reset.sending", "Sending…"));
       sb.auth.resetPasswordForEmail(email.value.trim(), { redirectTo: redirectTo() })
-        .then(function () { setMsg(t("auth.reset.sent", "Password reset link sent — check your email."), "ok"); });
+        .then(function (res) {
+          if (res && res.error) { setMsg(mapErr(res.error), "err"); return; }
+          setMsg(t("auth.reset.sent", "Password reset link sent — check your email."), "ok");
+        })
+        .catch(function (err) { setMsg(mapErr(err), "err"); });
+    });
+  }
+
+  /* ---------- Set a new password (after the reset-email link) ---------- */
+  var resetForm = $("resetForm");
+  if (resetForm) {
+    resetForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!requireSb()) return;
+      var pw = $("rs-password");
+      if (mark("rs-password", (pw.value || "").length < 6)) { badSummary(); pw.focus(); return; }
+      setMsg(t("auth.reset.saving", "Saving…"));
+      sb.auth.updateUser({ password: pw.value }).then(function (res) {
+        if (res.error) { setMsg(mapErr(res.error), "err"); return; }
+        resetForm.reset();
+        setMsg(t("auth.reset.done", "Your password has been changed. You're signed in."), "ok");
+        if (window.rpTrack) window.rpTrack("password_reset_complete", {});
+        setTimeout(closeModal, 1800);
+      });
     });
   }
 
@@ -251,6 +322,7 @@
       bad = mark("su-password", (pw.value || "").length < 6) || bad;
       bad = mark("su-pdpa", !pdpa.checked) || bad;
       if (bad) {
+        badSummary();
         var firstBad = signupForm.querySelector(".field.invalid input, .field.invalid select");
         if (firstBad) firstBad.focus();
         return;
@@ -263,7 +335,9 @@
         gender: ($("su-gender") || {}).value || "",
         interests: interests,
         marketing: !!(signupForm.querySelector('input[name="marketing"]') || {}).checked,
-        referredBy: window.rpReferralId || null
+        referredBy: window.rpReferralId || null,
+        email: email.value.trim().toLowerCase(),
+        savedAt: Date.now()
       });
       setMsg(t("auth.creating", "Creating your account…"));
       sb.auth.signUp({
@@ -278,7 +352,7 @@
           }
         }
       }).then(function (res) {
-        if (res.error) { setMsg(mapErr(res.error), "err"); return; }
+        if (res.error) { clearPending(); setMsg(mapErr(res.error), "err"); return; }
         if (window.rpTrack) window.rpTrack("signup_complete", { provider: "email", interests: interests.join(",") });
         if (res.data && res.data.session) {
           /* email confirmation is OFF → logged in now; onAuthStateChange closes it */
@@ -313,8 +387,13 @@
     if (nm) nm.textContent = (name || "").trim().split(/\s+/)[0] || name;
     if (em) em.textContent = user.email || "";
     if (av) {
-      if (avatar) { av.innerHTML = '<img src="' + avatar + '" alt="" referrerpolicy="no-referrer" />'; }
-      else { av.textContent = initials(name, user.email); }
+      /* Built as a node, never as an HTML string: avatar_url is user-editable. */
+      av.textContent = "";
+      if (/^https:\/\//i.test(avatar)) {
+        var img = document.createElement("img");
+        img.src = avatar; img.alt = ""; img.referrerPolicy = "no-referrer";
+        av.appendChild(img);
+      } else { av.textContent = initials(name, user.email); }
     }
   }
 
@@ -354,7 +433,14 @@
           closeModal();
         }
       }
-      if (event === "PASSWORD_RECOVERY" && modal) { openModal("signin"); }
+      if (event === "PASSWORD_RECOVERY" && modal) { openModal("reset"); }
     });
+
+    /* index.html#signin (the profile page's sign-in button) opens the
+       modal on the Sign in tab. */
+    if (modal && location.hash === "#signin") {
+      openModal("signin");
+      if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    }
   }
 })();
