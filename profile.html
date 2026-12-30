@@ -37,6 +37,15 @@
     </div>
   </main>
 
+  <!-- signed in, but the profile could not be loaded -->
+  <main class="pfpage" id="loadError" hidden>
+    <div class="pf-guard" role="alert">
+      <h1 class="pf-guard__title" data-i18n="pf.load.title">We couldn't load your profile</h1>
+      <p class="pf-guard__sub" data-i18n="pf.load.sub">Your saved details are safe. Please check your connection and try again.</p>
+      <button type="button" class="btn btn--primary" id="loadRetry" data-i18n="pf.load.retry">Try again</button>
+    </div>
+  </main>
+
   <!-- account dashboard -->
   <main class="acct" id="profileCard" hidden>
     <div class="wrap">

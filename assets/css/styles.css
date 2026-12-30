@@ -1045,3 +1045,19 @@ body.lang-th .display, body.lang-th .h2, body.lang-th .h3, body.lang-th h1, body
 
 /* Reset-password pane intro line. */
 .authhint { font-size: .9rem; color: var(--taupe); margin: 0 0 1rem; }
+
+/* ============================================================
+   Review round 2 fixes (Dec 2026)
+   ============================================================ */
+/* Phones: the language switch sits in the header and shows only the other
+   language, as one 44px button. Search moves out to make room. */
+@media (max-width: 980px) {
+  .header__cta .lang { display: inline-flex; }
+  .header__cta .lang__opt.is-active, .header__cta .lang__div { display: none; }
+  .header__cta .lang__opt { opacity: 1; }
+  .header__cta #searchToggle { display: none; }
+}
+@media (max-width: 420px) { .header__cta { gap: .4rem; } }
+.previewbar a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; margin-inline-start: .5em; }
+/* iOS zooms the page when a focused field is under 16px. */
+@media (pointer: coarse) { .field input, .field select, .form input { font-size: 16px; } }

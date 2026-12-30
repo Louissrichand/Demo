@@ -106,22 +106,22 @@
       </a>
       <nav class="nav" aria-label="Primary">
         <div class="nav-drop">
-          <a href="#collection" class="nav-drop__trigger" data-i18n="nav.shop">Shop</a>
+          <a href="#collection" class="nav-drop__trigger" data-i18n="nav.products">Products</a>
           <div class="megamenu">
             <div class="megamenu__grid">
               <div class="megamenu__col">
-                <p class="megamenu__label" data-i18n="mega.shop">Shop root+</p>
+                <p class="megamenu__label" data-i18n="mega.shop">root+ products</p>
                 <a class="megamenu__item" href="balance.html">
-                  <span class="megamenu__thumb" data-accent="balance"><img src="assets/img/pack-balance.png" alt="" loading="lazy" /></span>
+                  <span class="megamenu__thumb" data-accent="balance"><img src="assets/img/pack-balance-thumb.webp" width="113" height="120" alt="" loading="lazy" /></span>
                   <span class="megamenu__text"><b>Balance</b><small data-i18n="cardB.kicker">Gut Health Synbiotic</small></span>
                 </a>
                 <a class="megamenu__item" href="goodnight.html">
-                  <span class="megamenu__thumb" data-accent="refresh"><img src="assets/img/pack-goodnight.png" alt="" loading="lazy" /></span>
+                  <span class="megamenu__thumb" data-accent="refresh"><img src="assets/img/pack-goodnight-thumb.webp" width="113" height="120" alt="" loading="lazy" /></span>
                   <span class="megamenu__text"><b>Goodnight</b><small data-i18n="cardR.kicker">Sleep &amp; Mood Synbiotic</small></span>
                 </a>
               </div>
               <a class="megamenu__all" href="#collection">
-                <span class="megamenu__allimg"><img src="assets/img/packs-hero.png" alt="" loading="lazy" /></span>
+                <span class="megamenu__allimg"><img src="assets/img/packs-hero-thumb.webp" width="376" height="199" alt="" loading="lazy" /></span>
                 <span class="megamenu__alltext" data-i18n="mega.all">Explore the collection →</span>
               </a>
             </div>
@@ -142,7 +142,8 @@
           <button class="lang__opt" type="button" data-lang="th">ไทย</button>
         </div>
         <a href="https://srichand.com/" id="shopLink" hidden target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" data-i18n="btn.shop">Shop now</a>
-        <button class="btn btn--primary btn--sm" id="signupOpen" type="button" data-tab="signup" data-i18n="btn.join.account">Join root+</button>
+        <button class="btn btn--ghost btn--sm" id="signupOpen" type="button" data-tab="signin" data-i18n="btn.signin">Sign in</button>
+        <a href="#waitlist" class="btn btn--primary btn--sm" data-i18n="btn.joinFounding">Join the list</a>
         <div class="account" id="accountChip" hidden>
           <button class="account__btn" id="acctToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
             <span class="account__avatar" id="acctAvatar"></span>
@@ -178,7 +179,7 @@
       <button class="mobile-menu__close" id="menuClose" aria-label="Close menu">&times;</button>
     </div>
     <nav>
-      <a href="#collection" data-i18n="nav.shop">Shop</a>
+      <a href="#collection" data-i18n="nav.products">Products</a>
       <a href="balance.html" class="mobile-menu__sub">Balance</a>
       <a href="goodnight.html" class="mobile-menu__sub">Goodnight</a>
       <a href="#principle" data-i18n="nav.principle">The Principle</a>
@@ -186,8 +187,8 @@
       <a href="#why" data-i18n="nav.why">Why root+?</a>
       <a href="#faq" data-i18n="nav.faq">FAQs</a>
     </nav>
-    <button class="btn btn--primary btn--block" id="signupOpenM" type="button" data-tab="signup" data-i18n="btn.join.account">Join root+</button>
-    <a href="#waitlist" class="btn btn--ghost btn--block" data-i18n="btn.joinFounding">Join the founding list</a>
+    <a href="#waitlist" class="btn btn--primary btn--block" data-i18n="btn.joinFounding">Join the list</a>
+    <button class="btn btn--ghost btn--block" id="signupOpenM" type="button" data-tab="signin" data-i18n="btn.signin">Sign in</button>
     <div class="lang lang--menu" role="group" aria-label="Language">
       <button class="lang__opt is-active" type="button" data-lang="en">EN</button>
       <span class="lang__div">/</span>
@@ -213,8 +214,8 @@
           <h1 class="display hero__title reveal" data-i18n="hero.title">Unlock your body's potential at the&nbsp;<span class="serif-i">root.</span></h1>
           <p class="hero__sub reveal" data-i18n="hero.sub">Nourish from the root — to unlock your body's true potential. Proven formulas, sufficient dose, superior absorption.</p>
           <div class="hero__cta reveal">
-            <a href="#collection" class="btn btn--primary" data-i18n="hero.cta1">Explore the collection</a>
-            <a href="#science" class="btn btn--ghost" data-i18n="hero.cta2">See the science</a>
+            <a href="#waitlist" class="btn btn--primary" data-i18n="btn.joinFounding">Join the list</a>
+            <a href="#collection" class="btn btn--ghost" data-i18n="hero.cta1">Explore the collection</a>
           </div>
           <div class="hero__badges reveal">
             <span class="hero__badge" data-i18n="hero.b1">✦ 30 Billion CFU</span>
@@ -296,7 +297,7 @@
           <!-- Balance -->
           <article class="pcard reveal" data-accent="balance">
             <a class="pcard__media" href="balance.html" aria-label="Balance — view details">
-              <img src="assets/img/pack-balance.png" width="610" height="650" alt="root+ Balance Probiotic — Pineapple Yogurt flavour sachet" loading="lazy" />
+              <img src="assets/img/pack-balance.webp" width="610" height="650" alt="root+ Balance Probiotic — Pineapple Yogurt flavour sachet" loading="lazy" />
             </a>
             <div class="pcard__accent"></div>
             <div class="pcard__body">
@@ -310,7 +311,7 @@
               </div>
               <div class="pcard__meta">
                 <div class="pcard__price"><b>฿890</b><small data-i18n="price.note">15 sachets · ~฿59/day</small></div>
-                <a href="#waitlist" data-product="balance" class="btn btn--dark btn--sm" data-i18n="btn.notify">Notify me</a>
+                <a href="#waitlist" data-product="balance" class="btn btn--dark btn--sm" data-i18n="btn.notify">Join the list</a>
               </div>
             </div>
           </article>
@@ -318,7 +319,7 @@
           <!-- Goodnight -->
           <article class="pcard reveal" data-accent="refresh">
             <a class="pcard__media" href="goodnight.html" aria-label="Goodnight — view details">
-              <img src="assets/img/pack-goodnight.png" width="610" height="650" alt="root+ Goodnight Probiotic — Berry Yogurt flavour sachet" loading="lazy" />
+              <img src="assets/img/pack-goodnight.webp" width="610" height="650" alt="root+ Goodnight Probiotic — Berry Yogurt flavour sachet" loading="lazy" />
             </a>
             <div class="pcard__accent"></div>
             <div class="pcard__body">
@@ -332,7 +333,7 @@
               </div>
               <div class="pcard__meta">
                 <div class="pcard__price"><b>฿890</b><small data-i18n="price.note">15 sachets · ~฿59/day</small></div>
-                <a href="#waitlist" data-product="goodnight" class="btn btn--dark btn--sm" data-i18n="btn.notify">Notify me</a>
+                <a href="#waitlist" data-product="goodnight" class="btn btn--dark btn--sm" data-i18n="btn.notify">Join the list</a>
               </div>
             </div>
           </article>
@@ -352,7 +353,7 @@
             <div class="spot__slide">
               <div class="spotlight__grid">
                 <div class="spotlight__media">
-                  <img src="assets/img/pack-balance.png" width="610" height="650" alt="root+ Balance Probiotic" />
+                  <img src="assets/img/pack-balance.webp" width="610" height="650" alt="root+ Balance Probiotic" loading="lazy" />
                 </div>
                 <div class="spot__content">
                   <p class="eyebrow" data-i18n="spotB.eyebrow">Ingredient Spotlight · Balance</p>
@@ -371,7 +372,7 @@
             <div class="spot__slide">
               <div class="spotlight__grid">
                 <div class="spotlight__media">
-                  <img src="assets/img/pack-goodnight.png" width="610" height="650" alt="root+ Goodnight Probiotic" />
+                  <img src="assets/img/pack-goodnight.webp" width="610" height="650" alt="root+ Goodnight Probiotic" loading="lazy" />
                 </div>
                 <div class="spot__content">
                   <p class="eyebrow" data-i18n="spotR.eyebrow">Ingredient Spotlight · Goodnight</p>
@@ -426,7 +427,7 @@
             </div>
           </article>
           <article class="icard reveal">
-            <div class="icard__media"><img src="assets/img/why-2.webp" width="1680" height="900" alt="Scientist in a lab reviewing a third-party certificate of analysis" loading="lazy" style="object-position:42% 50%" /></div>
+            <div class="icard__media"><img src="assets/img/why-2.webp" width="590" height="787" alt="Scientist at work in a laboratory" loading="lazy" /></div>
             <div class="icard__body">
               <h3 data-i18n="why.t2">PROVEN</h3>
               <p data-i18n="why.d2">Clinical doses, COA / lab verification and CFU stated per sachet at manufacture. Full transparency, nothing to hide.</p>

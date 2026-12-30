@@ -8,7 +8,8 @@ window.I18N = {
     /* Nav + buttons */
     "nav.collection": "คอลเลกชัน",
     "nav.shop": "ช้อป",
-    "mega.shop": "ช้อป root+",
+    "nav.products": "สินค้า",
+    "mega.shop": "สินค้า root+",
     "mega.all": "ดูคอลเลกชันทั้งหมด →",
     "nav.principle": "หลักการ",
     "nav.science": "งานวิจัย",
@@ -16,8 +17,8 @@ window.I18N = {
     "nav.faq": "คำถามที่พบบ่อย",
     "btn.join": "ลงชื่อรับสิทธิ์",
     "btn.shop": "ช้อปเลย",
-    "btn.joinFounding": "ลงชื่อเป็นสมาชิกผู้ก่อตั้ง",
-    "btn.notify": "แจ้งเตือนฉัน",
+    "btn.joinFounding": "ลงชื่อรับสิทธิ์",
+    "btn.notify": "ลงชื่อรับสิทธิ์",
     "btn.signup": "สมัครสมาชิก",
     "btn.signin": "เข้าสู่ระบบ",
     "btn.join.account": "สมัครสมาชิก root+",
@@ -130,7 +131,7 @@ window.I18N = {
     "wait.ok": "ลงชื่อเรียบร้อย — ยินดีต้อนรับสู่ root+ 🌱",
     "wait.already": "อีเมลนี้อยู่ในลิสต์แล้ว — เจอกันตอนเปิดตัว 🌱",
     "wait.invalid": "กรุณากรอกอีเมลให้ถูกต้อง",
-    "wait.err": "ระบบขัดข้องชั่วคราว กรุณาลองใหม่อีกครั้ง หรืออีเมลหาเราที่ ",
+    "wait.err": "ตอนนี้ยังส่งไม่ได้ เราเก็บอีเมลของคุณไว้ในเบราว์เซอร์นี้ และจะส่งให้เมื่อคุณเปิดหน้านี้ครั้งถัดไป หรือลองใหม่อีกครั้ง หรืออีเมลหาเราที่ ",
 
     /* FAQ */
     "faq.eyebrow": "คำถาม",
@@ -214,6 +215,11 @@ window.I18N = {
     "auth.confirm": "อีกนิดเดียว! เช็คอีเมลเพื่อยืนยันบัญชี แล้วเข้าสู่ระบบได้เลย",
     "auth.reset.sent": "ส่งลิงก์รีเซ็ตรหัสผ่านแล้ว — เช็คอีเมลของคุณ",
     "auth.unavailable": "ระบบเข้าสู่ระบบใช้ไม่ได้ในตัวอย่างนี้ กรุณาเปิดจากเว็บจริง",
+    "auth.err.link": "ลิงก์นี้หมดอายุหรือถูกใช้ไปแล้ว เข้าสู่ระบบได้เลย หรือกด “ลืมรหัสผ่าน?” เพื่อขอลิงก์ใหม่",
+    "pf.load.title": "โหลดโปรไฟล์ไม่สำเร็จ",
+    "pf.load.sub": "ข้อมูลที่คุณบันทึกไว้ยังอยู่ครบ กรุณาตรวจอินเทอร์เน็ตแล้วลองใหม่",
+    "pf.load.retry": "ลองใหม่",
+    "prev.join": "ลงชื่อรับสิทธิ์ก่อนเปิดตัว",
     "auth.err.fields": "กรุณาตรวจช่องที่มีเครื่องหมายแจ้งเตือน",
     "auth.err.network": "เชื่อมต่อไม่ได้ กรุณาตรวจอินเทอร์เน็ตแล้วลองใหม่",
     "auth.err.samepw": "กรุณาตั้งรหัสผ่านใหม่ที่ไม่ซ้ำกับรหัสเดิม",
@@ -286,7 +292,7 @@ window.I18N = {
     "pdp.collection": "คอลเลกชัน",
     "pdp.badge": "🌱 รุ่นผู้ก่อตั้ง",
     "pdp.proof": "สมาชิกผู้ก่อตั้งได้สิทธิ์ก่อนใคร &amp; ราคาสมาชิกตอนเปิดตัว",
-    "pdp.cta": "เข้าร่วมลิสต์ผู้ก่อตั้ง",
+    "pdp.cta": "ลงชื่อรับสิทธิ์",
     "pdp.buynote": "ยังไม่ต้องชำระเงิน — แค่จองสิทธิ์ในลิสต์ผู้ก่อตั้ง แล้วเราจะแจ้งคุณก่อนใครตอนเปิดตัว",
     "pdp.acc.who": "เหมาะกับใคร",
     "pdp.acc.benefits": "ประโยชน์",
@@ -435,6 +441,15 @@ window.I18N.titles = {
 /* privacy.html is written in Thai first; its English tab title. */
 window.I18N.titlesEn = {
   "ประกาศเกี่ยวกับความเป็นส่วนตัว | root+": "Privacy Notice | root+"
+};
+/* Saved language; Thai until the visitor picks English. "-v2" because the
+   old key was written automatically as "en" on every first visit, so it
+   says nothing about what the visitor wants. privacy.html reads the same key. */
+window.I18N.saved = function () {
+  try { return localStorage.getItem("rootplus-lang-v2") === "en" ? "en" : "th"; } catch (e) { return "th"; }
+};
+window.I18N.save = function (lang) {
+  try { localStorage.setItem("rootplus-lang-v2", lang); } catch (e) {}
 };
 window.I18N.applyExtras = function (lang) {
   var th = lang === "th", A = window.I18N.attrTh;

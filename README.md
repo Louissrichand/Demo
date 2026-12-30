@@ -12,7 +12,7 @@ Landing page for the Root+ brand.
 ```
 .
 ├── index.html                    # main landing page
-├── balance.html / goodnight.html / radiance.html   # product pages (own SEO + OG card)
+├── balance.html / goodnight.html                   # product pages (own SEO + OG card)
 ├── product.html                  # redirect for legacy ?product= links
 ├── privacy.html                  # PDPA privacy policy (TH/EN)
 ├── profile.html                  # edit-profile page (auth required)

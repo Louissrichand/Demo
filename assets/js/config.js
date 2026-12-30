@@ -56,8 +56,9 @@ window.ROOTPLUS = {
     facebook: false                      // set true after AUTH-SETUP.md step 5
   },
 
-  /* Show the "Shop now" button in the header. */
-  showShopLink: true,
+  /* Show the "Shop now" button in the header. Off until launch: shop.html
+     is a design preview and cannot take an order. */
+  showShopLink: false,
 
   /* --- Where buying happens ------------------------------------
      root+ does not sell. Every buy action leaves this site for the

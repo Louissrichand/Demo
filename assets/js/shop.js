@@ -17,8 +17,7 @@
   var FREE_SHIPPING = 599;
   var STORE_KEY = "rootplus-demo-cart";
 
-  var L = "en";
-  try { L = localStorage.getItem("rootplus-lang") || "en"; } catch (e) {}
+  var L = window.I18N.saved();
 
   /* ---------- Copy that JS writes (markup copy uses data-i18n) ---------- */
   var S = {
@@ -42,7 +41,7 @@
       id: "balance",
       name: "Balance",
       accent: "balance",
-      image: "assets/img/pack-balance.png",
+      image: "assets/img/pack-balance.webp",
       page: "shop-balance.html",
       kicker: { en: "Gut Health Synbiotic", th: "ซินไบโอติกเพื่อสุขภาพลำไส้" },
       flavour: { en: "Pineapple Yogurt", th: "รสโยเกิร์ตสับปะรด" }
@@ -51,7 +50,7 @@
       id: "goodnight",
       name: "Goodnight",
       accent: "refresh",
-      image: "assets/img/pack-goodnight.png",
+      image: "assets/img/pack-goodnight.webp",
       page: "shop-goodnight.html",
       kicker: { en: "Sleep & Mood Synbiotic", th: "ซินไบโอติกเพื่อการนอนและอารมณ์" },
       flavour: { en: "Berry Yogurt", th: "รสเบอร์รีโยเกิร์ต" }
@@ -331,7 +330,7 @@
     document.querySelectorAll(".lang__opt").forEach(function (o) {
       o.classList.toggle("is-active", o.getAttribute("data-lang") === L);
     });
-    try { localStorage.setItem("rootplus-lang", L); } catch (e) {}
+    window.I18N.save(L);
     renderCart();
     renderCountdown();
     if (window.I18N && window.I18N.applyExtras) window.I18N.applyExtras(L);

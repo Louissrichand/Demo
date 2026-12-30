@@ -7,8 +7,7 @@
   "use strict";
   var TH = (window.I18N && window.I18N.th) || {};
   function $(id) { return document.getElementById(id); }
-  var L = "en";
-  try { L = localStorage.getItem("rootplus-lang") || "en"; } catch (e) {}
+  var L = window.I18N.saved();
 
   /* English source strings for the shared keys (Thai comes from i18n.js) */
   var EN = {
@@ -45,7 +44,7 @@
 
   var PRODUCTS = {
     balance: {
-      name: "Balance", image: "assets/img/pack-balance.png", accent: "balance",
+      name: "Balance", image: "assets/img/pack-balance.webp", accent: "balance",
       kicker: "cardB.kicker", desc: "cardB.desc",
       chips: [{ t: "10 strains · 30B CFU", th: "10 สายพันธุ์ · 30 พันล้าน CFU" }, { t: "+ Inulin / FOS", th: "+ อินูลิน / FOS" }, { k: "flavor.yogurt", en: "Pineapple Yogurt" }],
       icons: [{ en: "Gut balance", th: "สมดุลลำไส้" }, { en: "Gut barrier", th: "เกราะลำไส้" }, { en: "Immunity & metabolism", th: "ภูมิ & เผาผลาญ" }],
@@ -65,7 +64,7 @@
       launch: { en: "Ships 20 March 2027", th: "เริ่มส่ง 20 มีนาคม 2027" }
     },
     goodnight: {
-      name: "Goodnight", image: "assets/img/pack-goodnight.png", accent: "refresh",
+      name: "Goodnight", image: "assets/img/pack-goodnight.webp", accent: "refresh",
       kicker: "cardR.kicker", desc: "cardR.desc",
       chips: [{ t: "Psychobiotics · 20B CFU", th: "ไซโคไบโอติก · 20 พันล้าน CFU" }, { t: "Delight TS™" }, { t: "+ Inulin / FOS", th: "+ อินูลิน / FOS" }, { k: "flavor.mixedberry", en: "Berry Yogurt" }],
       icons: [{ en: "Gut-brain axis", th: "แกนลำไส้-สมอง" }, { en: "Calm & mood", th: "ผ่อนคลาย & อารมณ์" }, { en: "Deeper sleep", th: "หลับลึกขึ้น" }],
@@ -177,7 +176,7 @@
     document.querySelectorAll(".lang__opt").forEach(function (o) {
       o.classList.toggle("is-active", o.getAttribute("data-lang") === L);
     });
-    try { localStorage.setItem("rootplus-lang", L); } catch (e) {}
+    window.I18N.save(L);
     render();
     if (window.I18N && window.I18N.applyExtras) window.I18N.applyExtras(L);
   }

@@ -198,7 +198,7 @@
   /* ============================================================
      Founding list — real capture
      Writes to the Supabase `waitlist` table (see supabase-waitlist-setup.sql)
-     and always keeps a localStorage backup. Carries the product the visitor
+     and keeps a localStorage copy only until it is delivered. Carries the product the visitor
      clicked "Notify me" on, plus language and UTM attribution.
      ============================================================ */
 
@@ -249,13 +249,96 @@
   var form = document.getElementById("waitForm");
   var ok = document.getElementById("formOk");
 
-  function saveLocalBackup(row) {
+  /* ---- sending + resend queue ----
+     An email that could not be sent waits in this browser only, one entry
+     per address, and is sent again on the next visit. It is deleted as soon
+     as it is delivered, or after 90 days. */
+  var QUEUE_KEY = "rootplus-waitlist";
+  var QUEUE_MAX_AGE = 90 * 86400000;
+  var SEND_TIMEOUT = 12000;
+
+  function readQueue() {
     try {
-      var list = JSON.parse(localStorage.getItem("rootplus-waitlist") || "[]");
-      list.push(row);
-      localStorage.setItem("rootplus-waitlist", JSON.stringify(list));
+      var list = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
+      return (Array.isArray(list) ? list : []).filter(function (r) {
+        return r && r.email && r.at && Date.now() - Date.parse(r.at) < QUEUE_MAX_AGE;
+      });
+    } catch (e) { return []; }
+  }
+  function writeQueue(list) {
+    try {
+      if (list.length) localStorage.setItem(QUEUE_KEY, JSON.stringify(list));
+      else localStorage.removeItem(QUEUE_KEY);
     } catch (e) {}
   }
+  function dequeue(email) {
+    var key = email.toLowerCase();
+    writeQueue(readQueue().filter(function (r) { return r.email.toLowerCase() !== key; }));
+  }
+  function enqueue(row) {
+    dequeue(row.email);
+    var copy = { at: new Date().toISOString() };
+    Object.keys(row).forEach(function (k) { copy[k] = row[k]; });
+    writeQueue(readQueue().concat(copy));
+  }
+
+  function postWaitlist(payload) {
+    var cfg = window.ROOTPLUS || {};
+    if (!cfg.supabaseUrl || !cfg.supabaseKey) return Promise.reject(new Error("no backend configured"));
+    var ctl = "AbortController" in window ? new AbortController() : null;
+    var timer = ctl && setTimeout(function () { ctl.abort(); }, SEND_TIMEOUT);
+    var clear = function () { if (timer) clearTimeout(timer); };
+    return fetch(cfg.supabaseUrl + "/rest/v1/waitlist", {
+      method: "POST",
+      signal: ctl ? ctl.signal : undefined,
+      headers: {
+        "apikey": cfg.supabaseKey,
+        "Authorization": "Bearer " + cfg.supabaseKey,
+        "Content-Type": "application/json",
+        /* return=minimal is required: the anon key has INSERT but no SELECT. */
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify(payload)
+    }).then(function (res) { clear(); return res; }, function (err) { clear(); throw err; });
+  }
+
+  /* Resolves to "ok" or "duplicate"; rejects when the row was not stored. */
+  function sendWaitlist(row) {
+    function read(res) {
+      /* 409 = the unique email index fired. They already joined; not an error. */
+      if (res.status === 409) return "duplicate";
+      if (!res.ok) return res.text().then(function (t) { throw new Error(res.status + " " + t); });
+      return "ok";
+    }
+    return postWaitlist(row).then(function (res) {
+      /* A column the table doesn't have yet (PGRST204) must never cost us
+         the lead. Drop the optional field and retry — we lose the referral
+         credit, not the signup. Run supabase-referral-setup.sql to fix. */
+      if (res.status === 400 && row.referred_by) {
+        return res.text().then(function (body) {
+          if (!/PGRST204|referred_by/.test(body)) throw new Error("400 " + body);
+          console.warn("[waitlist] referred_by column missing — run supabase-referral-setup.sql. Retrying without it.");
+          if (window.rpTrack) window.rpTrack("waitlist_referral_column_missing", {});
+          var retry = {};
+          Object.keys(row).forEach(function (k) { if (k !== "referred_by") retry[k] = row[k]; });
+          return postWaitlist(retry).then(read);
+        });
+      }
+      return read(res);
+    });
+  }
+
+  (function resendQueue() {
+    var latest = {};
+    readQueue().forEach(function (r) { latest[r.email.toLowerCase()] = r; });   /* newest entry wins */
+    writeQueue(Object.keys(latest).map(function (k) { return latest[k]; }));
+    Object.keys(latest).forEach(function (k) {
+      var row = {};
+      Object.keys(latest[k]).forEach(function (f) { if (f !== "at") row[f] = latest[k][f]; });
+      if (!row.source) row.source = "landing";
+      sendWaitlist(row).then(function () { dequeue(row.email); }, function () { /* still down: keep it for next time */ });
+    });
+  })();
 
   if (form) {
     var submitBtn = form.querySelector('button[type="submit"]');
@@ -285,8 +368,6 @@
         utm: (window.rpAttribution && Object.keys(window.rpAttribution).length) ? window.rpAttribution : null
       };
 
-      saveLocalBackup({ at: new Date().toISOString(), email: row.email, product: row.product, lang: row.lang });
-
       var submitLabel = submitBtn ? submitBtn.textContent : "";
       function done(message, kind) {
         sending = false;
@@ -301,76 +382,23 @@
         if (window.rpTrack) window.rpTrack(event, { product: row.product, referred: !!row.referred_by });
       }
 
-      /* No backend configured → keep the local copy only. */
-      if (!cfg.supabaseUrl || !cfg.supabaseKey) {
-        succeed("wait.ok", "You're on the list — welcome to the roots. 🌱", "waitlist_submit");
-        return;
-      }
-
       sending = true;
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = tr("wait.sending", "Joining…"); }
       ok.className = "form__ok";
       ok.textContent = "";
 
-      function postWaitlist(payload) {
-        return fetch(cfg.supabaseUrl + "/rest/v1/waitlist", {
-          method: "POST",
-          headers: {
-            "apikey": cfg.supabaseKey,
-            "Authorization": "Bearer " + cfg.supabaseKey,
-            "Content-Type": "application/json",
-            /* return=minimal is required: the anon key has INSERT but no SELECT. */
-            "Prefer": "return=minimal"
-          },
-          body: JSON.stringify(payload)
-        });
-      }
-
-      function handle(res) {
-        /* 409 = the unique email index fired. They already joined; not an error. */
-        if (res.status === 409) {
-          succeed("wait.already", "You're already on the founding list — see you at launch. 🌱", "waitlist_duplicate");
-          return;
-        }
-        if (!res.ok) return res.text().then(function (t) { throw new Error(res.status + " " + t); });
-        succeed("wait.ok", "You're on the list — welcome to the roots. 🌱", "waitlist_submit");
-      }
-
-      postWaitlist(row).then(function (res) {
-        /* A column the table doesn't have yet (PGRST204) must never cost us
-           the lead. Drop the optional field and retry — we lose the referral
-           credit, not the signup. Run supabase-referral-setup.sql to fix. */
-        if (res.status === 400 && row.referred_by) {
-          return res.text().then(function (body) {
-            if (!/PGRST204|referred_by/.test(body)) throw new Error("400 " + body);
-            console.warn("[waitlist] referred_by column missing — run supabase-referral-setup.sql. Retrying without it.");
-            if (window.rpTrack) window.rpTrack("waitlist_referral_column_missing", {});
-            var retry = {};
-            Object.keys(row).forEach(function (k) { if (k !== "referred_by") retry[k] = row[k]; });
-            return postWaitlist(retry).then(handle);
-          });
-        }
-        return handle(res);
-      }).catch(function (err) {
+      sendWaitlist(row).then(function (result) {
+        dequeue(row.email);
+        if (result === "duplicate") succeed("wait.already", "You're already on the founding list — see you at launch. 🌱", "waitlist_duplicate");
+        else succeed("wait.ok", "You're on the list — welcome to the roots. 🌱", "waitlist_submit");
+      }, function (err) {
         console.error("[waitlist] insert failed:", err);
-        done(tr("wait.err", "Something went wrong on our side. Please try again, or email ") +
+        enqueue(row);
+        done(tr("wait.err", "We couldn't send this just now. Your email is saved in this browser and will be sent when you next open this page. You can also try again, or email ") +
              (cfg.contactEmail || "itd@srichand.co.th"), "err");
         if (window.rpTrack) window.rpTrack("waitlist_error", { product: row.product });
       });
     });
-  }
-
-  /* Tiny toast helper */
-  function toast(msg) {
-    var t = document.createElement("div");
-    t.className = "toast";
-    t.textContent = msg;
-    document.body.appendChild(t);
-    requestAnimationFrame(function () { t.classList.add("show"); });
-    setTimeout(function () {
-      t.classList.remove("show");
-      setTimeout(function () { t.remove(); }, 300);
-    }, 3000);
   }
 
   /* Language switch (EN / TH) — full content translation */
@@ -379,9 +407,7 @@
     var TH = (window.I18N && window.I18N.th) || {};
     var i18nEls = document.querySelectorAll("[data-i18n]");
     i18nEls.forEach(function (el) { el.__i18nEN = el.innerHTML; });
-    var savedLang = "en";
-    try { savedLang = localStorage.getItem("rootplus-lang") || "en"; } catch (e) {}
-    applyLang(savedLang);
+    applyLang(window.I18N.saved());
     langOpts.forEach(function (o) {
       o.addEventListener("click", function () { applyLang(o.getAttribute("data-lang")); });
     });
@@ -394,7 +420,7 @@
       });
       langOpts.forEach(function (o) { o.classList.toggle("is-active", o.getAttribute("data-lang") === lang); });
       var si = document.getElementById("searchInput");
-      try { localStorage.setItem("rootplus-lang", lang); } catch (e) {}
+      window.I18N.save(lang);
       if (window.I18N && window.I18N.applyExtras) window.I18N.applyExtras(lang);
       /* applyExtras swaps placeholders from its English map; the search box has its own key. */
       if (si) si.placeholder = (lang === "th" && TH["search.placeholder"]) ? TH["search.placeholder"] : "Search root+…";
@@ -445,7 +471,7 @@
         ? index.filter(function (i) { return (i.title + " " + i.sub).toLowerCase().indexOf(ql) > -1; })
         : index.slice(0, 6);
       if (!matches.length) {
-        results.innerHTML = '<p class="search__empty">No results for “' + escapeHtml(q) + '”.</p>';
+        results.innerHTML = '<p class="search__empty">' + tr("search.noresults", "No results for") + ' “' + escapeHtml(q) + '”.</p>';
         return;
       }
       matches.slice(0, 8).forEach(function (m) {

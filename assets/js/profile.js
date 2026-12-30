@@ -37,15 +37,13 @@
     document.querySelectorAll(".lang__opt").forEach(function (o) {
       o.classList.toggle("is-active", o.getAttribute("data-lang") === L);
     });
-    try { localStorage.setItem("rootplus-lang", L); } catch (e) {}
+    window.I18N.save(L);
     if (window.I18N && window.I18N.applyExtras) window.I18N.applyExtras(L);
   }
   document.querySelectorAll(".lang__opt").forEach(function (o) {
     o.addEventListener("click", function () { applyLang(o.getAttribute("data-lang")); });
   });
-  var savedLang = "en";
-  try { savedLang = localStorage.getItem("rootplus-lang") || "en"; } catch (e) {}
-  applyLang(savedLang);
+  applyLang(window.I18N.saved());
 
   function setMsg(text, kind) {
     var m = $("pfMsg"); if (!m) return;
@@ -82,6 +80,18 @@
     return t("auth.err.generic", "Something went wrong. Please try again.");
   }
 
+  /* The saved profile could not be read. Never show the form then: it would
+     be blank, and Save would overwrite the stored details with nothing. */
+  var loaded = false;
+  function showLoadError(err) {
+    niceErr(err);
+    loaded = false;
+    $("authGuard").hidden = true; $("profileCard").hidden = true; $("loadError").hidden = false;
+    var so = $("pfSignOut"); if (so) so.hidden = false;
+  }
+  var retryBtn = $("loadRetry");
+  if (retryBtn) retryBtn.addEventListener("click", function () { $("loadError").hidden = true; boot(); });
+
   function showGuard() { $("authGuard").hidden = false; $("profileCard").hidden = true; var so = $("pfSignOut"); if (so) so.hidden = true; }
   function showCard() { $("authGuard").hidden = true; $("profileCard").hidden = false; var so = $("pfSignOut"); if (so) so.hidden = false; }
 
@@ -96,11 +106,13 @@
   function boot() {
     if (!sb) { showGuard(); return; }
     sb.auth.getSession().then(function (res) {
+      if (res.error) { showLoadError(res.error); return; }
       var session = res.data.session;
       if (!session) { showGuard(); return; }
       user = session.user;
       var meta = user.user_metadata || {};
       sb.from("profiles").select("*").eq("id", user.id).maybeSingle().then(function (r) {
+        if (r.error) { showLoadError(r.error); return; }
         var p = r.data || {};
         $("pf-first").value = p.first_name || meta.first_name || "";
         $("pf-last").value = p.last_name || meta.last_name || "";
@@ -116,9 +128,10 @@
         avatarUrl = p.avatar_url || meta.avatar_url || meta.picture || "";
         renderAvatar((p.full_name || meta.full_name || ""));
         populateAccount(p);
+        loaded = true;
         showCard();
-      });
-    });
+      }).catch(showLoadError);
+    }).catch(showLoadError);
   }
 
   /* ---------- account tabs ---------- */
@@ -317,7 +330,7 @@
   var form = $("profileForm");
   if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (!sb || !user) return;
+    if (!sb || !user || !loaded) return;
     var first = $("pf-first").value.trim(), last = $("pf-last").value.trim(), phone = $("pf-phone").value.trim();
     var bad = false;
     bad = mark("pf-first", first.length < 1) || bad;

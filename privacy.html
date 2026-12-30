@@ -649,7 +649,7 @@
   <script>
     (function () {
       var saved = "th";
-      try { saved = localStorage.getItem("rootplus-lang") || "th"; } catch (e) {}
+      try { saved = localStorage.getItem("rootplus-lang-v2") || "th"; } catch (e) {}
       var opts = document.querySelectorAll(".lang__opt");
       function set(l) {
         document.documentElement.setAttribute("lang", l);
@@ -657,7 +657,7 @@
         document.querySelectorAll("[data-lang-block]").forEach(function (b) { b.hidden = b.getAttribute("data-lang-block") !== l; });
         opts.forEach(function (o) { o.classList.toggle("is-active", o.getAttribute("data-lang") === l); });
         document.title = l === "th" ? "ประกาศเกี่ยวกับความเป็นส่วนตัว | root+" : "Privacy Notice | root+";
-        try { localStorage.setItem("rootplus-lang", l); } catch (e) {}
+        try { localStorage.setItem("rootplus-lang-v2", l); } catch (e) {}
       }
       opts.forEach(function (o) { o.addEventListener("click", function () { set(o.getAttribute("data-lang")); }); });
       set(saved === "en" ? "en" : "th");

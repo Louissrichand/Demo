@@ -7,12 +7,18 @@
   "use strict";
 
   var cfg = window.ROOTPLUS || {};
+  /* Read before createClient(), which may consume the hash. Supabase sends
+     expired or used email links back as #error=…&error_code=otp_expired. */
+  var linkError = /[#&]error(_code)?=/.test(location.hash);
   var sb = (window.supabase && cfg.supabaseUrl && cfg.supabaseKey)
     ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey)
     : null;
   window.sbClient = sb;
 
   var PENDING_KEY = "rootplus-pending-profile";
+  /* Must stay above the no-modal early return below, or product pages never expire the record. */
+  var PENDING_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+  var syncedFor = null;
 
   /* ---------- tiny helpers ---------- */
   function $(id) { return document.getElementById(id); }
@@ -50,7 +56,11 @@
 
   function openModal(tab) {
     lastFocus = document.activeElement;
-    var mm = $("mobileMenu");
+    var mm = $("mobileMenu"), navToggle = $("navToggle");
+    /* Opened from the mobile menu: that menu closes and turns inert, so
+       focus has to come back to the button that opened it. */
+    if (mm && mm.contains(lastFocus)) lastFocus = navToggle;
+    if (navToggle) navToggle.setAttribute("aria-expanded", "false");
     if (mm) { mm.classList.remove("open"); mm.setAttribute("aria-hidden", "true"); mm.inert = true; }
     document.body.style.overflow = "hidden";
     modal.hidden = false;
@@ -180,7 +190,6 @@
      the sign-up email and a timestamp, so it is only ever written to the
      account it was typed for, and is dropped after 7 days, or at once if
      the sign-up fails. */
-  var PENDING_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
   function savePending(obj) { try { localStorage.setItem(PENDING_KEY, JSON.stringify(obj)); } catch (e) {} }
   function readPending() {
     try {
@@ -194,6 +203,9 @@
   function syncProfile(session) {
     if (!sb || !session || !session.user) return;
     var u = session.user;
+    /* supabase-js repeats SIGNED_IN every time the tab becomes visible. */
+    if (syncedFor === u.id && !readPending()) return;
+    syncedFor = u.id;
     var meta = u.user_metadata || {};
     var row = { id: u.id, updated_at: new Date().toISOString() };
     if (meta.full_name || meta.name) row.full_name = meta.full_name || meta.name;
@@ -426,7 +438,10 @@
         syncProfile(session);
         /* Only a sign-in that happened in the modal is a conversion —
            a restored session on page load isn't. */
-        if (modal && !modal.hidden) {
+        /* SIGNED_IN also repeats on every return to the tab; the new-password
+           pane must survive that. */
+        var resetting = $("paneReset") && !$("paneReset").hidden;
+        if (modal && !modal.hidden && !resetting) {
           var provider = (session.user.app_metadata || {}).provider || "email";
           if (window.rpTrack) window.rpTrack("signin_complete", { provider: provider });
           setMsg("");
@@ -435,6 +450,12 @@
       }
       if (event === "PASSWORD_RECOVERY" && modal) { openModal("reset"); }
     });
+
+    if (modal && linkError) {
+      openModal("signin");
+      setMsg(t("auth.err.link", "This link has expired or was already used. Sign in, or use “Forgot password?” to get a new one."), "err");
+      if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    }
 
     /* index.html#signin (the profile page's sign-in button) opens the
        modal on the Sign in tab. */
