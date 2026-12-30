@@ -409,6 +409,7 @@ window.I18N.attrTh = {
   "Close": "ปิด",
   "Choose product": "เลือกสินค้า",
   "Slide between Balance and Goodnight": "เลื่อนสลับระหว่าง Balance กับ Goodnight",
+  "Tear, pour, then one a day": "เลื่อนเพื่อฉีก เท และทานวันละซอง",
   "Email address": "อีเมล",
   "you@email.com": "อีเมลของคุณ",
   "Open cart": "เปิดตะกร้า",
