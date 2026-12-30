@@ -257,33 +257,16 @@
     </section>
 
     <!-- Belief statement -->
-    <section class="bg-navy statement">
-      <video class="belief__video" id="beliefVideo" muted loop playsinline preload="none" data-src="assets/video/hero-run.mp4" aria-hidden="true"></video>
+    <section class="bg-navy statement roots" id="belief">
+      <!-- Roots grow toward the pointer, around the words (roots.js). -->
+      <canvas class="roots__canvas" aria-hidden="true"></canvas>
       <div class="wrap">
         <blockquote class="reveal" data-i18n="belief.q">A good life starts with a <em>ready body.</em></blockquote>
         <p class="lead center reveal" style="max-width:44ch;margin-top:1.5rem;" data-i18n="belief.p">Feeling good each day is no surface level — it comes from the foundational systems working within. We care for them at the root, so you can live fully: today, and every day ahead.</p>
         <p class="attrib reveal" data-i18n="belief.attr">The root+ belief</p>
       </div>
+      <button class="btn btn--ghost btn--sm roots__clear" type="button" data-i18n="belief.again" hidden>Start again</button>
     </section>
-
-    <script>
-      /* Belief background video: desktop only (mobile keeps the solid navy). */
-      (function () {
-        var v = document.getElementById("beliefVideo");
-        if (!v) return;
-        var big = window.matchMedia("(min-width: 768px)").matches;
-        var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var save = navigator.connection && navigator.connection.saveData;
-        if (!big || still || save) { v.hidden = true; return; }
-        /* 22 MB: fetch it only when the section is about to scroll into view. */
-        function start() { v.src = v.getAttribute("data-src"); v.load(); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        if (!("IntersectionObserver" in window)) { start(); return; }
-        var io = new IntersectionObserver(function (es) {
-          if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); }
-        }, { rootMargin: "300px 0px" });
-        io.observe(v.parentNode);
-      })();
-    </script>
 
     <!-- Collection -->
     <section class="bg-soft" id="collection">
@@ -717,6 +700,7 @@
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/interactive.js"></script>
+  <script src="assets/js/roots.js"></script>
   <script src="assets/js/auth.js"></script>
 </body>
 </html>

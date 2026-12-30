@@ -49,6 +49,7 @@ window.I18N = {
     "belief.q": "ชีวิตที่ดี เริ่มจาก<em>ร่างกายที่พร้อม</em>",
     "belief.p": "การรู้สึกดีในแต่ละวันไม่ใช่แค่เรื่องผิวเผิน — แต่มาจากระบบพื้นฐานที่ทำงานอยู่ภายใน เราจึงดูแลมันตั้งแต่รากฐาน เพื่อให้คุณใช้ชีวิตได้เต็มที่ ทั้งวันนี้และทุกวันต่อจากนี้",
     "belief.attr": "ความเชื่อของ root+",
+    "belief.again": "เริ่มใหม่",
 
     /* Collection */
     "coll.eyebrow": "คอลเลกชัน BIOMEs",
@@ -409,6 +410,7 @@ window.I18N.attrTh = {
   "Close": "ปิด",
   "Choose product": "เลือกสินค้า",
   "Slide between Balance and Goodnight": "เลื่อนสลับระหว่าง Balance กับ Goodnight",
+  "Lens over the box": "แว่นส่องบนกล่อง",
   "Tear, pour, then one a day": "เลื่อนเพื่อฉีก เท และทานวันละซอง",
   "Email address": "อีเมล",
   "you@email.com": "อีเมลของคุณ",

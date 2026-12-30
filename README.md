@@ -65,7 +65,7 @@ clarityId: "abcdefghij",      // Microsoft Clarity — free heatmaps + replay
 
 Events fired: `waitlist_submit`, `waitlist_duplicate`, `waitlist_error`, `view_product`,
 `pdp_cta_click`, `referral_copy`, `referral_share`,
-`notify_me_click`, `formula_view`, `cfu_shake`, `finder_done`, `ritual_done`, `signup_complete`, `signin_complete`, `oauth_start`, `social_click`.
+`notify_me_click`, `formula_view`, `cfu_shake`, `finder_done`, `ritual_done`, `lens_used`, `signup_complete`, `signin_complete`, `oauth_start`, `social_click`.
 With no tool connected they log to the console, so the funnel stays verifiable.
 
 ### 3. Social links
