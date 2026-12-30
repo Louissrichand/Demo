@@ -96,106 +96,6 @@
   });
 
   /* ============================================================
-     Ingredient spotlight carousel
-     Auto-rotates, but: stops for prefers-reduced-motion, exposes a real
-     pause/play control (WCAG 2.2.2 — moving content must be stoppable),
-     and shows dots so people can see there are three slides at all.
-     ============================================================ */
-  var spot = document.getElementById("spotSlider");
-  if (spot) {
-    var track = spot.querySelector(".spot__track");
-    var slides = track.children;
-    var count = slides.length;
-    var idx = 0;
-    var timer = null;
-    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var paused = reduceMotion;
-
-    var dotsWrap = document.getElementById("spotDots");
-    var playBtn = document.getElementById("spotPlay");
-
-    /* Dots — built from the slide count so they can't drift out of sync. */
-    var dots = [];
-    if (dotsWrap) {
-      for (var i = 0; i < count; i++) {
-        (function (n) {
-          var d = document.createElement("button");
-          d.type = "button";
-          d.className = "spot__dot";
-          d.setAttribute("data-slide-n", String(n + 1));
-          d.addEventListener("click", function () { show(n); restart(); });
-          dotsWrap.appendChild(d);
-          dots.push(d);
-        })(i);
-      }
-    }
-
-    function show(n) {
-      idx = (n + count) % count;
-      track.style.transform = "translateX(-" + idx * 100 + "%)";
-      dots.forEach(function (d, i) {
-        d.classList.toggle("is-active", i === idx);
-        d.setAttribute("aria-current", i === idx ? "true" : "false");
-      });
-      /* Keep hidden slides out of the tab order and off screen readers. */
-      for (var s = 0; s < count; s++) {
-        slides[s].setAttribute("aria-hidden", s === idx ? "false" : "true");
-        slides[s].querySelectorAll("a,button,input").forEach(function (el) {
-          if (s === idx) el.removeAttribute("tabindex"); else el.setAttribute("tabindex", "-1");
-        });
-      }
-    }
-    function stop() { if (timer) { clearInterval(timer); timer = null; } }
-    function play() { stop(); if (!paused) timer = setInterval(function () { show(idx + 1); }, 5000); }
-    function restart() { if (!paused) play(); }
-
-    function setPaused(v) {
-      paused = v;
-      if (playBtn) {
-        playBtn.setAttribute("aria-pressed", v ? "true" : "false");
-        playBtn.setAttribute("aria-label", v ? tr("spot.play", "Play slideshow") : tr("spot.pause", "Pause slideshow"));
-        playBtn.dataset.i18nEnAria = v ? "Play slideshow" : "Pause slideshow";
-        playBtn.classList.toggle("is-paused", v);
-      }
-      if (v) stop(); else play();
-    }
-    if (playBtn) playBtn.addEventListener("click", function () { setPaused(!paused); });
-
-    spot.querySelectorAll(".spot__arrow").forEach(function (a) {
-      a.addEventListener("click", function () {
-        show(idx + parseInt(a.getAttribute("data-dir"), 10));
-        restart();
-      });
-    });
-
-    /* Hover / keyboard focus suspends rotation without changing the
-       user's explicit pause choice. */
-    spot.addEventListener("mouseenter", stop);
-    spot.addEventListener("mouseleave", restart);
-    spot.addEventListener("focusin", stop);
-    spot.addEventListener("focusout", restart);
-
-    /* Arrow keys when the carousel has focus. */
-    spot.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") { show(idx + 1); restart(); }
-      if (e.key === "ArrowLeft") { show(idx - 1); restart(); }
-    });
-
-    /* Slide dot labels, in the current language. */
-    function labelDots() {
-      dots.forEach(function (d) {
-        var n = d.getAttribute("data-slide-n");
-        d.setAttribute("aria-label", tr("spot.slide", "Slide {n} of {c}").replace("{n}", n).replace("{c}", count));
-      });
-    }
-    labelDots();
-    document.addEventListener("rp:lang", labelDots);
-
-    show(0);
-    setPaused(paused);
-  }
-
-  /* ============================================================
      Founding list — real capture
      Writes to the Supabase `waitlist` table (see supabase-waitlist-setup.sql)
      and keeps a localStorage copy only until it is delivered. Carries the product the visitor
@@ -228,16 +128,17 @@
   }
 
   /* "Notify me" on a product card → remember the product, show it on the
-     form, and record the intent even if they never finish the form. */
-  document.querySelectorAll("[data-product]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var p = btn.getAttribute("data-product");
-      setProduct(p);
-      if (window.rpTrack) window.rpTrack("notify_me_click", { product: p });
-      var em = document.getElementById("email");
-      /* Focus the field once the smooth scroll has landed. */
-      if (em) setTimeout(function () { em.focus({ preventScroll: true }); }, 700);
-    });
+     form, and record the intent even if they never finish the form.
+     Listens on the page, because the formula finder adds its button later. */
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest("[data-product]");
+    if (!btn) return;
+    var p = btn.getAttribute("data-product");
+    setProduct(p);
+    if (window.rpTrack) window.rpTrack("notify_me_click", { product: p });
+    var em = document.getElementById("email");
+    /* Focus the field once the smooth scroll has landed. */
+    if (em) setTimeout(function () { em.focus({ preventScroll: true }); }, 700);
   });
 
   /* Deep link support: ?product=balance#waitlist — usable straight from an ad. */
@@ -452,7 +353,7 @@
         var ey = sec.querySelector(".eyebrow");
         if (h) items.push({ title: h.textContent.trim(), sub: ey ? ey.textContent.trim() : "Section", el: sec });
       });
-      document.querySelectorAll(".pcard").forEach(function (c) {
+      document.querySelectorAll(".stage__panel").forEach(function (c) {
         var n = c.querySelector(".pcard__name");
         var d = c.querySelector(".pcard__desc");
         if (n) items.push({ title: n.textContent.trim(), sub: "Product · " + (d ? d.textContent.trim() : ""), el: document.getElementById("collection") });

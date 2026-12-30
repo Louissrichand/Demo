@@ -26,6 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/interactive.css" />
   <link rel="canonical" href="https://louissrichand.github.io/Demo/" />
 
   <!-- Structured data: lets Google show the brand panel and the FAQ
@@ -215,7 +216,7 @@
           <p class="hero__sub reveal" data-i18n="hero.sub">Nourish from the root — to unlock your body's true potential. Proven formulas, sufficient dose, superior absorption.</p>
           <div class="hero__cta reveal">
             <a href="#waitlist" class="btn btn--primary" data-i18n="btn.joinFounding">Join the list</a>
-            <a href="#collection" class="btn btn--ghost" data-i18n="hero.cta1">Explore the collection</a>
+            <a href="#finder" class="btn btn--ghost" data-i18n="find.eyebrow">Find your formula</a>
           </div>
           <div class="hero__badges reveal">
             <span class="hero__badge" data-i18n="hero.b1">✦ 30 Billion CFU</span>
@@ -292,17 +293,32 @@
           <h2 class="h2" data-i18n="coll.head">Synbiotic sachets, dosed for real results.</h2>
           <p class="lead" data-i18n="coll.sub">Pre + pro + postbiotics in a single 3.5g stick. Direct-to-mouth, once a day — a daily ritual for gut, mood and skin.</p>
         </div>
-        <div class="products__grid">
-
-          <!-- Balance -->
-          <article class="pcard reveal" data-accent="balance">
-            <a class="pcard__media" href="balance.html" aria-label="Balance — view details">
-              <img src="assets/img/pack-balance.webp" width="610" height="650" alt="root+ Balance Probiotic — Pineapple Yogurt flavour sachet" loading="lazy" />
-            </a>
-            <div class="pcard__accent"></div>
-            <div class="pcard__body">
+        <!-- Drag from day to night. interactive.js sets --t (0 = Balance, 1 = Goodnight). -->
+        <div class="stage reveal" id="stage">
+          <div aria-hidden="true">
+            <div class="stage__sky"></div>
+            <div class="stage__dusk"></div>
+            <div class="stage__night"></div>
+            <svg class="stage__stars" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMin slice" fill="#fff">
+              <circle cx="61" cy="17" r="1.3"/><circle cx="458" cy="190" r="1.9"/><circle cx="54" cy="106" r="2.4"/><circle cx="451" cy="280" r="1.3"/><circle cx="849" cy="23" r="1.9"/><circle cx="47" cy="196" r="1.1"/>
+              <circle cx="444" cy="370" r="2.4"/><circle cx="40" cy="286" r="1.9"/><circle cx="438" cy="30" r="1.1"/><circle cx="33" cy="376" r="1.3"/><circle cx="431" cy="119" r="1.9"/><circle cx="26" cy="36" r="2.4"/>
+              <circle cx="424" cy="209" r="1.3"/><circle cx="19" cy="126" r="1.1"/><circle cx="417" cy="299" r="2.4"/><circle cx="815" cy="43" r="1.3"/><circle cx="12" cy="216" r="1.9"/><circle cx="410" cy="389" r="1.1"/>
+              <circle cx="5" cy="306" r="1.3"/><circle cx="403" cy="49" r="1.9"/><circle cx="1198" cy="396" r="2.4"/><circle cx="396" cy="139" r="1.3"/><circle cx="1192" cy="56" r="1.1"/><circle cx="389" cy="229" r="2.4"/>
+              <circle cx="1185" cy="145" r="1.9"/><circle cx="382" cy="319" r="1.1"/><circle cx="1178" cy="235" r="1.3"/><circle cx="375" cy="409" r="1.9"/><circle cx="1171" cy="325" r="2.4"/><circle cx="369" cy="69" r="1.3"/>
+              <circle cx="362" cy="158" r="2.4"/><circle cx="355" cy="248" r="1.1"/><circle cx="348" cy="338" r="1.9"/><circle cx="341" cy="428" r="1.3"/><circle cx="334" cy="88" r="2.4"/><circle cx="1129" cy="5" r="1.9"/>
+              <circle cx="327" cy="178" r="1.1"/>
+            </svg>
+            <div class="stage__orb stage__sun"></div>
+            <svg class="stage__orb stage__moon" viewBox="0 0 132 132"><path d="M86 8a60 60 0 1 0 38 78A50 50 0 0 1 86 8Z" fill="#cfc0f4"/></svg>
+            <svg class="stage__hill" viewBox="0 0 1200 236" preserveAspectRatio="none"><path d="M0 66C240 10 420 20 640 56S1040 96 1200 40V236H0Z"/><path class="n" d="M0 66C240 10 420 20 640 56S1040 96 1200 40V236H0Z"/></svg>
+            <div class="stage__ground"></div>
+          </div>
+          <img class="stage__pack stage__pack--b" src="assets/img/pack-balance.webp" width="610" height="650" alt="root+ Balance Probiotic — Pineapple Yogurt flavour box" loading="lazy" draggable="false" />
+          <img class="stage__pack stage__pack--g" src="assets/img/pack-goodnight.webp" width="610" height="650" alt="root+ Goodnight Probiotic — Berry Yogurt flavour box" loading="lazy" draggable="false" />
+          <div class="stage__panels">
+            <article class="stage__panel stage__panel--b">
               <p class="pcard__kicker" data-i18n="cardB.kicker">Gut Health Synbiotic</p>
-              <h3 class="pcard__name"><a href="balance.html">Balance</a></h3>
+              <h3 class="pcard__name">Balance</h3>
               <p class="pcard__desc" data-i18n="cardB.desc">The gut-health synbiotic — 10 strains at 30 billion CFU that restore gut balance, reinforce the gut barrier, and support everyday immunity and metabolism.</p>
               <div class="pcard__chips">
                 <span class="chip" data-i18n="chip.b">10 strains · 30B CFU</span>
@@ -313,18 +329,11 @@
                 <div class="pcard__price"><b>฿890</b><small data-i18n="price.note">15 sachets · ~฿59/day</small></div>
                 <a href="#waitlist" data-product="balance" class="btn btn--dark btn--sm" data-i18n="btn.notify">Join the list</a>
               </div>
-            </div>
-          </article>
-
-          <!-- Goodnight -->
-          <article class="pcard reveal" data-accent="refresh">
-            <a class="pcard__media" href="goodnight.html" aria-label="Goodnight — view details">
-              <img src="assets/img/pack-goodnight.webp" width="610" height="650" alt="root+ Goodnight Probiotic — Berry Yogurt flavour sachet" loading="lazy" />
-            </a>
-            <div class="pcard__accent"></div>
-            <div class="pcard__body">
+              <a class="stage__more" href="balance.html" data-i18n="stage.more.balance">Read more about Balance</a>
+            </article>
+            <article class="stage__panel stage__panel--g">
               <p class="pcard__kicker" data-i18n="cardR.kicker">Sleep &amp; Mood Synbiotic</p>
-              <h3 class="pcard__name"><a href="goodnight.html">Goodnight</a></h3>
+              <h3 class="pcard__name">Goodnight</h3>
               <p class="pcard__desc" data-i18n="cardR.desc">Better sleep starts in the gut. Psychobiotics and patented Delight TS™ work along the gut-brain axis for calmer mood and deeper rest — 20 billion CFU.</p>
               <div class="pcard__chips">
                 <span class="chip" data-i18n="chip.g">Psychobiotics · 20B CFU</span>
@@ -335,75 +344,86 @@
                 <div class="pcard__price"><b>฿890</b><small data-i18n="price.note">15 sachets · ~฿59/day</small></div>
                 <a href="#waitlist" data-product="goodnight" class="btn btn--dark btn--sm" data-i18n="btn.notify">Join the list</a>
               </div>
-            </div>
-          </article>
-
+              <a class="stage__more" href="goodnight.html" data-i18n="stage.more.goodnight">Read more about Goodnight</a>
+            </article>
+          </div>
+          <div class="stage__ctl">
+            <button class="stage__end" type="button" data-pick="balance" aria-pressed="true">Balance</button>
+            <input class="stage__range" type="range" min="0" max="100" value="0" aria-label="Slide between Balance and Goodnight" />
+            <button class="stage__end" type="button" data-pick="goodnight" aria-pressed="false">Goodnight</button>
+          </div>
         </div>
 
       </div>
     </section>
 
-    <!-- Ingredient spotlight (auto-rotating carousel, all 3 products) -->
+    <!-- What is inside: the dose drawn as microbes, with the key actives beside it -->
     <section class="bg-cream" id="science">
       <div class="wrap">
-        <div class="spot reveal" id="spotSlider">
-          <div class="spot__track">
-
-            <!-- Balance -->
-            <div class="spot__slide">
-              <div class="spotlight__grid">
-                <div class="spotlight__media">
-                  <img src="assets/img/pack-balance.webp" width="610" height="650" alt="root+ Balance Probiotic" loading="lazy" />
-                </div>
-                <div class="spot__content">
-                  <p class="eyebrow" data-i18n="spotB.eyebrow">Ingredient Spotlight · Balance</p>
-                  <h2 class="h2" data-i18n="spotB.head">The stomach-first synbiotic.</h2>
-                  <p class="lead" style="margin-top:1rem;" data-i18n="spotB.desc">Balance targets the root cause of gut discomfort — three clinically-backed actives, fully dosed and fully disclosed.</p>
-                  <div class="actives">
-                    <div class="active"><div class="active__dot">1</div><div><h4 data-i18n="spotB.a1">TCI604 <span>B. animalis subsp. lactis · full dose</span></h4><p data-i18n="spotB.a1p">A gut-balance strain that supports a calmer gut-inflammation response and a healthier barrier.</p></div></div>
-                    <div class="active"><div class="active__dot">2</div><div><h4 data-i18n="spotB.a2">TCI803 <span>Weizmannia coagulans · full dose</span></h4><p data-i18n="spotB.a2p">Helps keep H. pylori in balance (−43%, C-13 breath test) for everyday stomach comfort.</p></div></div>
-                    <div class="active"><div class="active__dot">3</div><div><h4 data-i18n="spotB.a3">TCI-711 <span>Weizmannia coagulans · full dose</span></h4><p data-i18n="spotB.a3p">Backs the gut barrier and short-chain fatty-acid production along the gut-metabolic axis.</p></div></div>
-                  </div>
-                </div>
-              </div>
+        <div class="inside reveal">
+          <div class="cfu" id="cfu" data-formula="balance">
+            <canvas role="img" aria-label="30 billion CFU per sachet, drawn as 3,000 microbes"></canvas>
+            <div class="cfu__legend">
+              <p><b data-cfu>30 billion CFU</b><span data-i18n="cfu.legend">per sachet at manufacture. 1 microbe here = 10 million.</span></p>
+              <button class="cfu__shake" type="button" data-i18n="cfu.shake">Shake it</button>
             </div>
-
-            <!-- Goodnight -->
-            <div class="spot__slide">
-              <div class="spotlight__grid">
-                <div class="spotlight__media">
-                  <img src="assets/img/pack-goodnight.webp" width="610" height="650" alt="root+ Goodnight Probiotic" loading="lazy" />
-                </div>
-                <div class="spot__content">
-                  <p class="eyebrow" data-i18n="spotR.eyebrow">Ingredient Spotlight · Goodnight</p>
-                  <h2 class="h2" data-i18n="spotR.head">Better sleep starts in the gut.</h2>
-                  <p class="lead" style="margin-top:1rem;" data-i18n="spotR.desc">Goodnight works along the gut-brain axis — psychobiotic strains plus calming botanicals for everyday freshness.</p>
-                  <div class="actives">
-                    <div class="active"><div class="active__dot">1</div><div><h4 data-i18n="spotR.a1">TCI973 <span>Psychobiotics · full dose</span></h4><p data-i18n="spotR.a1p">A gut-mood-sleep strain that lowers the stress index (−27.9%) and supports calming anandamide &amp; serotonin pathways.</p></div></div>
-                    <div class="active"><div class="active__dot">2</div><div><h4 data-i18n="spotR.a2">Delight TS™ <span>Passionflower + FOS + inulin</span></h4><p data-i18n="spotR.a2p">Patented prebiotic (Gold Medal, 2024 Seoul International Invention Fair) — helps you fall asleep faster and lengthen REM sleep.</p></div></div>
-                    <div class="active"><div class="active__dot">3</div><div><h4 data-i18n="spotR.a3">10 strains <span>Spore-form · acid-resistant</span></h4><p data-i18n="spotR.a3p">Spore-form Bacillus coagulans rides through stomach acid alongside Lactobacillus, Bifidobacterium and S. boulardii strains.</p></div></div>
-                  </div>
-                </div>
-              </div>
+          </div>
+          <div>
+            <p class="eyebrow" data-i18n="cfu.eyebrow">Inside each sachet</p>
+            <div class="seg" role="group" aria-label="Choose product">
+              <button type="button" data-pick="balance" aria-pressed="true">Balance</button>
+              <button type="button" data-pick="goodnight" aria-pressed="false">Goodnight</button>
             </div>
-
+            <div class="inside__set" data-set="balance">
+              <h2 class="h2" data-i18n="spotB.head">The stomach-first synbiotic.</h2>
+              <p class="lead" data-i18n="spotB.desc">Balance targets the root cause of gut discomfort — three clinically-backed actives, fully dosed and fully disclosed.</p>
+              <details class="strain" open>
+                <summary><span data-i18n="spotB.a1">TCI604 <span>B. animalis subsp. lactis · full dose</span></span><i aria-hidden="true"></i></summary>
+                <p data-i18n="spotB.a1p">A gut-balance strain that supports a calmer gut-inflammation response and a healthier barrier.</p>
+              </details>
+              <details class="strain">
+                <summary><span data-i18n="spotB.a2">TCI803 <span>Weizmannia coagulans · full dose</span></span><i aria-hidden="true"></i></summary>
+                <p data-i18n="spotB.a2p">Helps keep H. pylori in balance (−43%, C-13 breath test) for everyday stomach comfort.</p>
+              </details>
+              <details class="strain">
+                <summary><span data-i18n="spotB.a3">TCI-711 <span>Weizmannia coagulans · full dose</span></span><i aria-hidden="true"></i></summary>
+                <p data-i18n="spotB.a3p">Backs the gut barrier and short-chain fatty-acid production along the gut-metabolic axis.</p>
+              </details>
+            </div>
+            <div class="inside__set" data-set="goodnight" hidden>
+              <h2 class="h2" data-i18n="spotR.head">Better sleep starts in the gut.</h2>
+              <p class="lead" data-i18n="spotR.desc">Goodnight works along the gut-brain axis — psychobiotic strains plus calming botanicals for everyday freshness.</p>
+              <details class="strain" open>
+                <summary><span data-i18n="spotR.a1">TCI973 <span>Psychobiotics · full dose</span></span><i aria-hidden="true"></i></summary>
+                <p data-i18n="spotR.a1p">A gut-mood-sleep strain that lowers the stress index (−27.9%) and supports calming anandamide &amp; serotonin pathways.</p>
+              </details>
+              <details class="strain">
+                <summary><span data-i18n="spotR.a2">Delight TS™ <span>Passionflower + FOS + inulin</span></span><i aria-hidden="true"></i></summary>
+                <p data-i18n="spotR.a2p">Patented prebiotic (Gold Medal, 2024 Seoul International Invention Fair) — helps you fall asleep faster and lengthen REM sleep.</p>
+              </details>
+              <details class="strain">
+                <summary><span data-i18n="spotR.a3">10 strains <span>Spore-form · acid-resistant</span></span><i aria-hidden="true"></i></summary>
+                <p data-i18n="spotR.a3p">Spore-form Bacillus coagulans rides through stomach acid alongside Lactobacillus, Bifidobacterium and S. boulardii strains.</p>
+              </details>
+            </div>
           </div>
-          <button class="spot__arrow spot__arrow--prev" type="button" data-dir="-1" aria-label="Previous product">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4 L6 12 L16 20 Z"/></svg>
-          </button>
-          <button class="spot__arrow spot__arrow--next" type="button" data-dir="1" aria-label="Next product">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 L18 12 L8 20 Z"/></svg>
-          </button>
+        </div>
+      </div>
+    </section>
 
-          <!-- Slide indicators + a real stop control (WCAG 2.2.2).
-               Dots are generated in main.js from the slide count. -->
-          <div class="spot__controls">
-            <div class="spot__dots" id="spotDots" role="tablist" aria-label="Choose product"></div>
-            <button class="spot__play" id="spotPlay" type="button" aria-pressed="false" aria-label="Pause slideshow">
-              <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
-              <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z"/></svg>
-            </button>
+    <!-- Formula finder: questions and result are written by interactive.js -->
+    <section class="bg-soft" id="finder">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="find.eyebrow">Find your formula</p>
+          <h2 class="h2" data-i18n="find.head">Three questions, one box.</h2>
+        </div>
+        <div class="finder reveal">
+          <div class="finder__packs" id="finderPacks" aria-hidden="true">
+            <img src="assets/img/pack-balance.webp" width="610" height="650" alt="" loading="lazy" />
+            <img src="assets/img/pack-goodnight.webp" width="610" height="650" alt="" loading="lazy" />
           </div>
+          <div class="finder__body" id="finderBody"></div>
         </div>
       </div>
     </section>
@@ -696,6 +716,7 @@
   <script src="assets/js/shell.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/interactive.js"></script>
   <script src="assets/js/auth.js"></script>
 </body>
 </html>

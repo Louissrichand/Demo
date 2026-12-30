@@ -28,7 +28,6 @@ window.I18N = {
     "hero.launch": "เปิดตัว 20 มีนาคม 2027",
     "hero.title": "ปลดล็อกศักยภาพของร่างกาย จาก<span class=\"serif-i\">รากฐาน</span>สุขภาพ",
     "hero.sub": "บำรุงลึกถึงรากฐานสุขภาพ เพื่อปลุกศักยภาพที่แท้จริงของร่างกาย ด้วยสูตรที่มีงานวิจัยรองรับ ปริมาณที่เพียงพอ และการดูดซึมที่เหนือกว่า",
-    "hero.cta1": "ดูคอลเลกชัน",
     "hero.cta2": "ดูงานวิจัย",
     "hero.b1": "✦ 30 พันล้าน CFU",
     "hero.b2": "✦ ปริมาณผ่านการวิจัย",
@@ -69,7 +68,13 @@ window.I18N = {
     "price.note": "15 ซอง · ~฿59/วัน",
 
     /* Spotlight — Balance */
-    "spotB.eyebrow": "เจาะลึกส่วนผสม · Balance",
+    "stage.more.balance": "อ่านเพิ่มเติมเรื่อง Balance",
+    "stage.more.goodnight": "อ่านเพิ่มเติมเรื่อง Goodnight",
+    "cfu.eyebrow": "ข้างในแต่ละซอง",
+    "cfu.legend": "ต่อซอง ณ วันผลิต ในภาพนี้ 1 ตัว = 10 ล้าน",
+    "cfu.shake": "เขย่าดู",
+    "find.eyebrow": "หาสูตรที่ใช่",
+    "find.head": "ตอบ 3 คำถาม ได้สูตรที่เหมาะกับคุณ",
     "spotB.head": "ซินไบโอติกที่เริ่มดูแลตั้งแต่กระเพาะ",
     "spotB.desc": "Balance มุ่งแก้ที่ต้นเหตุของอาการไม่สบายท้อง ด้วยสารออกฤทธิ์ 3 ชนิดที่มีงานวิจัยรองรับ ให้เต็มโดส เปิดเผยครบทุกตัว",
     "spotB.a1": "TCI604 <span>B. animalis subsp. lactis · เต็มโดส</span>",
@@ -80,7 +85,6 @@ window.I18N = {
     "spotB.a3p": "สนับสนุนเกราะลำไส้และการสร้างกรดไขมันสายสั้น (SCFA) บนแกนลำไส้-เมตาบอลิก",
 
     /* Spotlight — Goodnight */
-    "spotR.eyebrow": "เจาะลึกส่วนผสม · Goodnight",
     "spotR.head": "การนอนที่ดี เริ่มที่ลำไส้",
     "spotR.desc": "Goodnight ทำงานบนแกนลำไส้-สมอง ด้วยไซโคไบโอติกและสารสกัดจากพืชที่ช่วยให้ผ่อนคลาย เพื่อความสดชื่นในทุก ๆ วัน",
     "spotR.a1": "TCI973 <span>ไซโคไบโอติก · เต็มโดส</span>",
@@ -308,9 +312,6 @@ window.I18N = {
     "chip.b": "10 สายพันธุ์ · 30 พันล้าน CFU",
     "chip.g": "ไซโคไบโอติก · 20 พันล้าน CFU",
     "chip.inulin": "+ อินูลิน / FOS",
-    "spot.play": "เล่นสไลด์",
-    "spot.pause": "หยุดสไลด์",
-    "spot.slide": "สไลด์ {n} จาก {c}",
     "notice.allergen": "<b>ข้อมูลสำหรับผู้แพ้อาหาร:</b> มีผลิตภัณฑ์จากนม ถั่วเหลือง และซัลไฟต์ (ไม่ใช่ผลิตภัณฑ์วีแกน)",
     "notice.who": "ไม่เหมาะสำหรับเด็กและหญิงตั้งครรภ์",
     "notice.diet": "ควรกินอาหารหลากหลาย ครบ 5 หมู่ ในสัดส่วนที่เหมาะสมเป็นประจำ · ผลิตภัณฑ์นี้ไม่ได้มุ่งหวังเพื่อป้องกันหรือรักษาโรค",
@@ -392,7 +393,7 @@ window.I18N = {
    text already in the HTML, so no markup changes are needed.
    Every page's language switch calls I18N.applyExtras(lang), which
    also fires a "rp:lang" event for text that scripts write
-   (countdown, the waitlist product chip, carousel labels).
+   (countdown, the waitlist product chip, the formula finder).
    ------------------------------------------------------------ */
 window.I18N.attrTh = {
   "root+ home": "หน้าแรก root+",
@@ -406,13 +407,8 @@ window.I18N.attrTh = {
   "Close search": "ปิดการค้นหา",
   "Breadcrumb": "เส้นทางหน้า",
   "Close": "ปิด",
-  "Balance — view details": "Balance — ดูรายละเอียด",
-  "Goodnight — view details": "Goodnight — ดูรายละเอียด",
-  "Previous product": "สินค้าก่อนหน้า",
-  "Next product": "สินค้าถัดไป",
   "Choose product": "เลือกสินค้า",
-  "Pause slideshow": "หยุดสไลด์",
-  "Play slideshow": "เล่นสไลด์",
+  "Slide between Balance and Goodnight": "เลื่อนสลับระหว่าง Balance กับ Goodnight",
   "Email address": "อีเมล",
   "you@email.com": "อีเมลของคุณ",
   "Open cart": "เปิดตะกร้า",
